@@ -1,0 +1,148 @@
+<!--pages/activities/detail.wxml-->
+<view class="activity-detail-page">
+  <!-- 加载状态 -->
+  <block wx:if="{{loading}}">
+    <view class="loading-state">
+      <view class="loading-spinner"></view>
+      <text class="loading-text">加载中...</text>
+    </view>
+  </block>
+
+  <!-- 错误状态 -->
+  <block wx:if="{{error}}">
+    <view class="error-state">
+      <text class="icon icon-error icon-xxl icon-tertiary"></text>
+      <text class="error-text">加载失败，请重试</text>
+      <button class="error-btn" bindtap="onRetry">
+  <text class="icon icon-refresh icon-sm"></text>重试
+</button>
+    </view>
+  </block>
+
+  <!-- 活动详情 -->
+  <block wx:if="{{!loading && !error && activity}}">
+    <!-- 活动头部图片 -->
+    <view class="activity-header">
+      <image class="activity-image-large" src="{{activity.image}}" mode="aspectFill"></image>
+      <view class="activity-header-overlay">
+        <text class="activity-title-large">{{activity.title}}</text>
+        <view class="activity-status-badge {{activity.status === '进行中' ? 'active' : activity.status === '已结束' ? 'ended' : 'upcoming'}}">
+          {{activity.status || '即将开始'}}
+        </view>
+      </view>
+    </view>
+
+    <!-- 活动信息卡片 -->
+    <view class="info-card">
+      <!-- 活动时间 -->
+      <view class="info-section">
+        <text class="info-title">活动时间</text>
+        <text class="info-content">{{activity.time}}</text>
+      </view>
+
+      <!-- 活动地点 -->
+      <view class="info-section" wx:if="{{activity.location}}">
+        <text class="info-title">活动地点</text>
+        <text class="info-content">{{activity.location}}</text>
+      </view>
+
+      <!-- 活动详情 -->
+      <view class="info-section">
+        <text class="info-title">活动详情</text>
+        <text class="info-content">{{activity.content || activity.detail || '暂无活动详情'}}</text>
+      </view>
+
+      <!-- 参与条件 -->
+      <view class="info-section" wx:if="{{activity.conditions}}">
+        <text class="info-title">参与条件</text>
+        <text class="info-content">{{activity.conditions}}</text>
+      </view>
+
+      <!-- 注意事项 -->
+      <view class="info-section" wx:if="{{activity.notices}}">
+        <text class="info-title">注意事项</text>
+        <text class="info-content">{{activity.notices}}</text>
+      </view>
+
+      <!-- 报名人数 -->
+      <view class="info-section" wx:if="{{activity.isSignupRequired}}">
+        <text class="info-title">报名人数</text>
+        <text class="info-content">
+          <text class="count-now">{{activity.signupCount || 0}}</text>
+          <text class="count-divider" wx:if="{{activity.maxSignup > 0}}">/</text>
+          <text class="count-max" wx:if="{{activity.maxSignup > 0}}">{{activity.maxSignup}}</text>
+          <text class="count-unit">人已报名</text>
+          <text class="full-tip" wx:if="{{activity.maxSignup > 0 && activity.signupCount >= activity.maxSignup}}"> (已满额)</text>
+        </text>
+      </view>
+    </view>
+
+    <!-- 操作按钮 -->
+<view class="action-bar">
+  <button 
+    class="signup-btn {{(activity.status === '已结束' || (activity.maxSignup > 0 && activity.signupCount >= activity.maxSignup)) ? 'disabled' : ''}}" 
+    bindtap="onSignupTap"
+    disabled="{{activity.status === '已结束' || (activity.maxSignup > 0 && activity.signupCount >= activity.maxSignup)}}"
+  >
+    <text class="icon icon-signup"></text>
+    {{activity.status === '已结束' ? '活动已结束' : (activity.maxSignup > 0 && activity.signupCount >= activity.maxSignup) ? '报名已满额' : '立即报名'}}
+  </button>
+  <button class="back-btn" bindtap="goBack">
+    <text class="icon icon-back"></text>
+    返回活动列表
+  </button>
+</view>
+  </block>
+
+  <!-- 报名弹窗 -->
+  <view class="signup-modal" wx:if="{{showSignupModal}}">
+    <view class="modal-mask" bindtap="onCloseSignupModal"></view>
+    <view class="modal-content">
+      <view class="modal-header">
+        <text class="modal-title">活动报名</text>
+        <text class="modal-close" bindtap="onCloseSignupModal">×</text>
+      </view>
+      <form class="signup-form" bindsubmit="onSubmitSignup">
+        <view class="form-item">
+          <text class="form-label">姓名</text>
+          <input 
+            class="form-input" 
+            name="name" 
+            placeholder="请输入姓名" 
+            type="text" 
+            maxlength="20"
+            value="{{signupForm.name}}"
+          />
+        </view>
+        <view class="form-item">
+          <text class="form-label">手机号</text>
+          <input 
+            class="form-input" 
+            name="phone" 
+            placeholder="请输入手机号" 
+            type="number" 
+            maxlength="11"
+            value="{{signupForm.phone}}"
+          />
+        </view>
+        <view class="form-item">
+          <text class="form-label">备注</text>
+          <textarea 
+            class="form-textarea" 
+            name="remark" 
+            placeholder="如有特殊需求请备注" 
+            maxlength="200"
+          />
+        </view>
+        <view class="form-buttons">
+<button class="form-cancel" form-type="reset" bindtap="onCloseSignupModal">
+  <text class="icon icon-close icon-sm"></text>取消
+</button>
+<button class="form-submit" form-type="submit">
+  <text class="icon icon-signup icon-sm"></text>提交报名
+</button>
+        </view>
+      </form>
+    </view>
+  </view>
+</view>

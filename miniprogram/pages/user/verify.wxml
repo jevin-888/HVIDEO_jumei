@@ -1,0 +1,62 @@
+<!-- pages/user/verify.wxml -->
+<view class="container">
+  <view class="header">
+    <text class="title">积分核销</text>
+    <text class="desc">扫描用户的核销二维码进行积分兑换核销</text>
+  </view>
+
+  <view class="scan-section">
+<button class="scan-btn" bindtap="startScan">
+  <text class="icon icon-scan icon-md icon-primary"></text>
+  <text class="scan-text">扫描核销码</text>
+</button>
+  </view>
+
+  <view class="info-section" wx:if="{{exchangeInfo || signupInfo}}">
+    <view class="section-title">{{verifyType === 'exchange' ? '兑换信息' : '报名信息'}}</view>
+    <view class="info-card">
+      <view class="info-row" wx:if="{{verifyType !== 'exchange'}}">
+        <text class="info-label">核销类型:</text>
+        <text class="info-value">{{signupInfo.typeName}}</text>
+      </view>
+      <view class="info-row">
+        <text class="info-label">{{verifyType === 'exchange' ? '商品名称' : '名称'}}:</text>
+        <text class="info-value">{{exchangeInfo.productName || signupInfo.productName}}</text>
+      </view>
+      <view class="info-row" wx:if="{{verifyType === 'exchange'}}">
+        <text class="info-label">所需积分:</text>
+        <text class="info-value points">{{exchangeInfo.points}}积分</text>
+      </view>
+      <view class="info-row">
+        <text class="info-label">报名/兑换人:</text>
+        <text class="info-value">{{exchangeInfo.name || signupInfo.name}}</text>
+      </view>
+      <view class="info-row">
+        <text class="info-label">手机号:</text>
+        <text class="info-value">{{exchangeInfo.phone || signupInfo.phone}}</text>
+      </view>
+      <view class="info-row">
+        <text class="info-label">时间:</text>
+        <text class="info-value">{{exchangeInfo.createTimeText || signupInfo.createTimeText}}</text>
+      </view>
+      <view class="info-row" wx:if="{{(verifyType === 'exchange' && exchangeInfo.status == 1) || (verifyType === 'product' && signupInfo.status == 3) || (verifyType === 'activity' && signupInfo.status == 3)}}">
+        <text class="info-label">核销时间:</text>
+        <text class="info-value">{{exchangeInfo.verifyTimeText || signupInfo.verifyTimeText}}</text>
+      </view>
+      <view class="info-row">
+        <text class="info-label">状态:</text>
+        <text class="info-value status-{{exchangeInfo.status || signupInfo.status}}">{{exchangeInfo.statusText || signupInfo.statusText}}</text>
+      </view>
+    </view>
+
+    <view class="verify-actions" wx:if="{{(verifyType === 'exchange' && exchangeInfo.status == 0) || (verifyType === 'product' && signupInfo.status != 3) || (verifyType === 'activity' && signupInfo.status != 3)}}">
+      <button class="verify-btn" bindtap="confirmVerify" disabled="{{verifying}}">
+        {{verifying ? '核销中...' : '确认核销'}}
+      </button>
+    </view>
+
+    <view class="verified-tip" wx:if="{{(verifyType === 'exchange' && exchangeInfo.status == 1) || (verifyType === 'product' && signupInfo.status == 3) || (verifyType === 'activity' && signupInfo.status == 3)}}">
+      <text>✓ 该记录已核销</text>
+    </view>
+  </view>
+</view>

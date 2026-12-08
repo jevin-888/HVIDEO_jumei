@@ -1,0 +1,158 @@
+/* pages/points/detail.wxss */
+.container {
+  min-height: 100vh;
+  background: #f5f5f5;
+  padding-bottom: 120rpx;
+}
+
+/* 图片轮播 */
+.images-section {
+  margin-bottom: 20rpx;
+}
+
+.images-swiper {
+  width: 100%;
+  height: 500rpx;
+}
+
+.product-detail-image {
+  width: 100%;
+  height: 100%;
+}
+
+/* 商品信息 */
+.info-section {
+  background: #fff;
+  padding: 30rpx;
+  margin-bottom: 20rpx;
+}
+
+.product-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20rpx;
+}
+
+.product-title {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #333;
+  flex: 1;
+  padding-right: 20rpx;
+}
+
+.product-points-box {
+  display: flex;
+  align-items: baseline;
+}
+
+.product-points {
+  font-size: 48rpx;
+  font-weight: bold;
+  color: #ff6b35;
+}
+
+.points-unit {
+  font-size: 24rpx;
+  color: #ff6b35;
+  margin-left: 4rpx;
+}
+
+.product-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 12rpx;
+}
+
+.meta-item {
+  font-size: 26rpx;
+  color: #666;
+}
+
+/* 商品详情 */
+.detail-section {
+  background: #fff;
+  padding: 30rpx;
+  margin-bottom: 20rpx;
+}
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 24rpx;
+  padding-bottom: 16rpx;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.detail-content {
+  font-size: 28rpx;
+  color: #666;
+  line-height: 1.8;
+}
+
+.detail-content image {
+  width: 100% !important;
+  height: auto !important;
+}
+
+/* 底部操作栏 */
+.bottom-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20rpx 30rpx;
+  background: #fff;
+  box-shadow: 0 -4rpx 12rpx rgba(0, 0, 0, 0.08);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.points-box {
+  flex: 1;
+  display: flex;
+  align-items: baseline;
+}
+
+.points-label {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.points-value {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #ff6b35;
+  margin: 0 8rpx;
+}
+
+.exchange-btn {
+  width: 240rpx;
+  height: 88rpx;
+  background: linear-gradient(135deg, #ff6b35 0%, #ff8c61 100%);
+  color: #fff;
+  font-size: 32rpx;
+  font-weight: 500;
+  border-radius: 44rpx;
+  border: none;
+  padding: 0 20rpx;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.exchange-btn text {
+  margin: 0 !important;
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+}
+
+.exchange-btn::after {
+  border: none;
+}

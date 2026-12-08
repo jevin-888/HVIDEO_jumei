@@ -1,0 +1,57 @@
+<!-- pages/products/list.wxml -->
+<view class="container">
+  <!-- 顶部提示 -->
+  <view class="top-banner">
+    <text class="banner-icon">🏷️</text>
+    <text class="banner-text">超值特价商品，限时抢购</text>
+  </view>
+
+  <!-- 商品列表 -->
+  <view class="product-list">
+    <view 
+      class="product-item"
+      wx:for="{{products}}"
+      wx:key="_id"
+      wx:for-index="idx"
+      bindtap="goToDetail"
+      data-item="{{item}}"
+    >
+      <image 
+        class="product-image" 
+        src="{{item.image}}" 
+        mode="aspectFill"
+        data-index="{{idx}}"
+        binderror="onImageError"
+      ></image>
+      <view class="product-info">
+        <text class="product-name">{{item.name}}</text>
+        <view class="product-stats">
+          <text class="stats-text">已售 {{item.sold}}</text>
+          <text class="stats-text">库存 {{item.stock}}</text>
+        </view>
+        <view class="product-price">
+          <text class="price-special">¥{{item.specialPrice}}</text>
+          <text class="price-original">¥{{item.originalPrice}}</text>
+        </view>
+      </view>
+      <view class="product-action">
+        <button 
+          class="btn-signup"
+          catchtap="goToSignup"
+          data-item="{{item}}"
+        >立即报名</button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:if="{{!loading && products.length === 0}}">
+    <text class="empty-icon">📦</text>
+    <text class="empty-text">暂无特价商品</text>
+  </view>
+
+  <!-- 加载中 -->
+  <view class="loading-state" wx:if="{{loading}}">
+    <text>加载中...</text>
+  </view>
+</view>

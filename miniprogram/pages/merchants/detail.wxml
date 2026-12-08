@@ -1,0 +1,81 @@
+<!--pages/merchants/detail.wxml-->
+<view class="merchant-detail-page">
+  <!-- 加载状态 -->
+  <block wx:if="{{loading}}">
+    <view class="loading-state">
+      <view class="loading-spinner"></view>
+      <text class="loading-text">加载中...</text>
+    </view>
+  </block>
+
+  <!-- 错误状态 -->
+  <block wx:if="{{error}}">
+    <view class="error-state">
+      <text class="icon icon-error icon-xxl icon-tertiary"></text>
+      <text class="error-text">加载失败，请重试</text>
+      <button class="error-btn" bindtap="onRetry">重试</button>
+    </view>
+  </block>
+
+  <!-- 商家详情 -->
+  <block wx:if="{{!loading && !error && merchant}}">
+    <!-- 商家头部 -->
+    <view class="merchant-header">
+      <image class="merchant-logo-large" src="{{merchant.logo}}" mode="aspectFill"></image>
+      <view class="merchant-header-info">
+        <text class="merchant-name-large">{{merchant.name}}</text>
+        <view class="merchant-tags">
+          <text class="merchant-floor-tag">{{merchant.floor}}</text>
+          <text class="merchant-category-tag" wx:if="{{merchant.category}}">{{merchant.category}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 商家信息卡片 -->
+    <view class="info-card">
+      <view class="info-section">
+        <text class="info-title">商家信息</text>
+        <text class="info-content">{{merchant.description || '暂无描述'}}</text>
+      </view>
+
+      <!-- 联系方式 -->
+      <view class="info-section" wx:if="{{merchant.phone}}">
+        <text class="info-title">联系方式</text>
+        <view class="phone-section" bindtap="onPhoneTap">
+          <text class="phone-icon">📞</text>
+          <text class="phone-number">{{merchant.phone}}</text>
+          <text class="phone-hint">点击拨打</text>
+        </view>
+      </view>
+
+      <!-- 营业时间 -->
+      <view class="info-section" wx:if="{{merchant.businessHours}}">
+        <text class="info-title">营业时间</text>
+        <text class="info-content">{{merchant.businessHours}}</text>
+      </view>
+
+      <!-- 位置 -->
+      <view class="info-section" wx:if="{{merchant.address}}">
+        <text class="info-title">位置</text>
+        <view class="location-section" bindtap="onLocationTap">
+          <text class="location-icon">📍</text>
+          <text class="location-address">{{merchant.address}}</text>
+          <text class="location-hint">点击查看</text>
+        </view>
+      </view>
+
+      <!-- 特色服务 -->
+      <view class="info-section" wx:if="{{merchant.features && merchant.features.length > 0}}">
+        <text class="info-title">特色服务</text>
+        <view class="features-section">
+          <text class="feature-tag" wx:for="{{merchant.features}}" wx:key="index">{{item}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 返回按钮 -->
+    <view class="action-bar">
+      <button class="back-btn" bindtap="goBack">返回商家列表</button>
+    </view>
+  </block>
+</view>

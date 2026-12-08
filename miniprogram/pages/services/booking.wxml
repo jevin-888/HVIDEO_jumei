@@ -1,0 +1,98 @@
+<!-- pages/services/booking.wxml -->
+<view class="container {{noticeVisible ? 'notice-open' : ''}}" wx:if="{{service}}">
+  <!-- 服务信息 -->
+  <view class="service-info-card">
+    <image class="service-thumb" src="{{service.image}}" mode="aspectFill"></image>
+    <view class="service-content">
+      <text class="service-name">{{service.name}}</text>
+      <text class="service-price">定金 ¥{{service.price}}</text>
+      <text class="service-description" wx:if="{{service.description}}">{{service.description}}</text>
+    </view>
+  </view>
+
+  <!-- 预约表单 -->
+  <view class="form-section">
+    <view class="section-title">预约信息</view>
+
+    <!-- 联系人 -->
+    <view class="form-item">
+      <text class="form-label">联系人姓名</text>
+      <input class="form-input" type="text" placeholder="请输入联系人姓名" value="{{formData.name}}" bindinput="onNameInput"></input>
+    </view>
+
+    <!-- 联系电话 -->
+    <view class="form-item">
+      <text class="form-label">联系电话</text>
+      <input class="form-input" type="number" placeholder="请输入联系电话" value="{{formData.phone}}" maxlength="11" bindinput="onPhoneInput"></input>
+    </view>
+
+    <!-- 维修地址 -->
+    <view class="form-item">
+      <text class="form-label">维修地址</text>
+      <view class="location-box" bindtap="chooseLocation">
+        <text class="location-text">{{formData.address || '请选择维修地址'}}</text>
+        <text class="location-icon">📍</text>
+      </view>
+    </view>
+
+    <!-- 上门时间 -->
+    <view class="form-item">
+      <text class="form-label">上门时间</text>
+      <view class="time-box" bindtap="showDatePicker">
+        <text class="time-text">{{formData.serviceTimeText || '请选择上门时间'}}</text>
+        <text class="time-icon">📅</text>
+      </view>
+    </view>
+
+    <!-- 留言 -->
+    <view class="form-item">
+      <text class="form-label">留言（选填）</text>
+      <textarea class="form-textarea" maxlength="500" placeholder="请描述问题、需求或方便上门的说明" value="{{formData.remark}}" bindinput="onRemarkInput"></textarea>
+    </view>
+
+    <!-- 问题图片 -->
+    <view class="form-item">
+      <text class="form-label">问题照片 (非必填)</text>
+      <view class="image-upload">
+        <view class="upload-btn" bindtap="chooseImage" wx:if="{{formData.images.length < 3}}">
+          <text class="upload-icon">+</text>
+          <text class="upload-text">上传照片</text>
+        </view>
+        <view class="image-list">
+          <view class="image-item" wx:for="{{formData.images}}" wx:key="index">
+            <image class="image-thumb" src="{{item}}" mode="aspectFill" bindtap="previewImage" data-index="{{index}}"></image>
+            <view class="image-delete" bindtap="deleteImage" data-index="{{index}}">×</view>
+          </view>
+        </view>
+      </view>
+      <text class="form-tip">最多上传3张图片</text>
+    </view>
+  </view>
+
+  <!-- 提交按钮 -->
+  <view class="submit-section">
+    <view class="notice-consent">
+      <checkbox-group bindchange="toggleNoticeAccepted">
+        <label class="notice-check"><checkbox value="accepted" checked="{{noticeAccepted}}" color="#ff6b35" />已阅读并同意</label>
+      </checkbox-group>
+      <text class="notice-link" bindtap="showBookingNotice">《下单须知》</text>
+      <text class="notice-required">（必选）</text>
+    </view>
+    <button class="submit-btn" bindtap="submitBooking" disabled="{{submitting}}">
+      {{submitting ? '⏳ 提交中...' : '✅ 确认预约'}}
+    </button>
+  </view>
+
+  <view class="notice-overlay" wx:if="{{noticeVisible}}">
+    <view class="notice-panel">
+      <view class="notice-title">{{bookingNotice.title}}</view>
+      <scroll-view class="notice-content" scroll-y>
+        <text class="notice-paragraph {{index === 4 ? 'notice-emphasis' : ''}}" wx:for="{{bookingNotice.paragraphs}}" wx:key="index">{{item}}</text>
+      </scroll-view>
+      <view class="notice-actions">
+        <button class="notice-decline" bindtap="declineBookingNotice">不同意</button>
+        <button class="notice-accept" bindtap="acceptBookingNotice">同意</button>
+      </view>
+    </view>
+  </view>
+</view>

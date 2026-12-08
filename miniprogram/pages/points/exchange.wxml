@@ -1,0 +1,62 @@
+<!-- pages/points/exchange.wxml -->
+<view class="container" wx:if="{{product}}">
+  <!-- 商品信息 -->
+  <view class="product-info-card">
+    <image class="product-thumb" src="{{product.image}}" mode="aspectFill"></image>
+    <view class="product-content">
+      <text class="product-name">{{product.name}}</text>
+      <view class="product-points">
+        <text class="points-value">{{product.points}}</text>
+        <text class="points-unit">积分</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 积分信息 -->
+  <view class="points-info-card">
+    <view class="info-item">
+      <text class="info-label">当前积分</text>
+      <text class="info-value current">{{userPoints}}</text>
+    </view>
+    <view class="info-item">
+      <text class="info-label">所需积分</text>
+      <text class="info-value">{{product.points}}</text>
+    </view>
+    <view class="info-item" wx:if="{{remainingPoints >= 0}}">
+      <text class="info-label">兑换后剩余</text>
+      <text class="info-value remaining">{{remainingPoints}}</text>
+    </view>
+  </view>
+
+  <!-- 兑换表单 -->
+  <view class="form-section">
+    <view class="section-title">兑换信息</view>
+
+    <!-- 姓名 -->
+    <view class="form-item">
+      <text class="form-label">姓名</text>
+      <input class="form-input" type="text" placeholder="请输入姓名" value="{{formData.name}}" bindinput="onNameInput"></input>
+    </view>
+
+    <!-- 手机号 -->
+    <view class="form-item">
+      <text class="form-label">手机号</text>
+      <input class="form-input" type="number" placeholder="请输入手机号" value="{{formData.phone}}" maxlength="11" bindinput="onPhoneInput"></input>
+    </view>
+
+    <!-- 提示信息 -->
+    <view class="tips-section">
+      <text class="tips-title">温馨提示:</text>
+      <text class="tips-item">1. 兑换成功后可到店核销</text>
+      <text class="tips-item">2. 请确保填写的信息准确无误</text>
+      <text class="tips-item">3. 兑换记录可在"我的"中查看</text>
+    </view>
+  </view>
+
+  <!-- 提交按钮 -->
+  <view class="submit-section">
+    <button class="submit-btn" bindtap="submitExchange" disabled="{{submitting || insufficient}}">
+      {{insufficient ? '❌ 积分不足' : (submitting ? '⏳ 兑换中...' : '🎁 确认兑换')}}
+    </button>
+  </view>
+</view>

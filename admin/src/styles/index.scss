@@ -1,0 +1,150 @@
+// 全局样式
+:root {
+  --primary-color: #ff6b35;
+  --success-color: #67c23a;
+  --warning-color: #e6a23c;
+  --danger-color: #f56c6c;
+  --info-color: #909399;
+}
+
+// 布局样式：左侧栏固定，右侧主内容区并排
+.el-container.admin-container {
+  height: 100vh;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+}
+
+.admin-container .el-aside {
+  flex: 0 0 200px;
+  width: 200px;
+  min-width: 200px;
+}
+
+.admin-container > .el-container {
+  flex: 1 1 auto;
+  min-width: 0;
+  width: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.admin-container .el-header {
+  flex: 0 0 auto;
+}
+
+.admin-container .main-content {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+}
+
+// 页面内容区
+.page-container {
+  .card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .search-form {
+    margin-bottom: 16px;
+  }
+
+  .el-pagination {
+    margin-top: 16px;
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  .el-card {
+    margin-bottom: 0;
+  }
+
+  .el-table {
+    width: 100%;
+  }
+
+  .el-table__body-wrapper {
+    display: block;
+    min-height: 120px;
+  }
+
+  .el-table__empty-block {
+    min-height: 120px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
+// 表单与列表常用
+.full-width {
+  width: 100%;
+}
+
+.form-max-w {
+  max-width: 800px;
+}
+
+.form-max-w-600 {
+  max-width: 600px;
+}
+
+.form-hint {
+  margin-left: 10px;
+  color: #909399;
+}
+
+// 工具类
+.text-center {
+  text-align: center;
+}
+
+.text-right {
+  text-align: right;
+}
+
+.mt-10 {
+  margin-top: 10px;
+}
+
+.mt-20 {
+  margin-top: 20px;
+}
+
+.mb-10 {
+  margin-bottom: 10px;
+}
+
+.mb-20 {
+  margin-bottom: 20px;
+}
+
+// 筛选下拉浮层层级，避免与表格内图片错误提示重叠
+.filter-select-popper {
+  z-index: 2000;
+}
+
+// 筛选区原生 select，保证选中项正确显示
+.filter-native-select {
+  height: 32px;
+  padding: 0 8px;
+  border: 1px solid #dcdfe6;
+  border-radius: 4px;
+  font-size: 14px;
+  color: #606266;
+  background-color: #fff;
+  min-width: 120px;
+  cursor: pointer;
+  outline: none;
+  &:hover {
+    border-color: #c0c4cc;
+  }
+  &:focus {
+    border-color: #409eff;
+  }
+}
+
+

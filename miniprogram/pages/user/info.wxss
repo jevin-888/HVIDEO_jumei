@@ -1,0 +1,108 @@
+/* pages/user/info.wxss */
+.info-page {
+  min-height: 100vh;
+  background: #f5f5f5;
+  padding-bottom: 60rpx;
+}
+
+.profile-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 60rpx 0 40rpx;
+  background: linear-gradient(135deg, #ff6b35 0%, #ff8c61 100%);
+}
+
+.avatar-wrap {
+  position: relative;
+  width: 160rpx;
+  height: 160rpx;
+  border-radius: 50%;
+}
+
+.avatar {
+  width: 160rpx;
+  height: 160rpx;
+  border-radius: 50%;
+  border: 4rpx solid rgba(255,255,255,0.5);
+  display: block;
+  overflow: hidden;
+}
+
+.avatar-btn {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 160rpx;
+  height: 160rpx;
+  border-radius: 50%;
+  padding: 0;
+  background: transparent !important;
+  background-color: transparent !important;
+  border: none;
+  margin: 0;
+  box-shadow: none;
+}
+
+.avatar-btn::after {
+  border: none;
+  background: transparent;
+  box-shadow: none;
+}
+
+
+.change-tip {
+  margin-top: 16rpx;
+  font-size: 24rpx;
+  color: rgba(255,255,255,0.85);
+}
+
+.form-section {
+  margin: 24rpx 30rpx 0;
+  background: #fff;
+  border-radius: 16rpx;
+  overflow: hidden;
+}
+
+.form-item {
+  display: flex;
+  align-items: center;
+  padding: 30rpx;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.form-item:last-child { border-bottom: none; }
+
+.label {
+  width: 140rpx;
+  font-size: 28rpx;
+  color: #333;
+  flex-shrink: 0;
+}
+
+.form-input {
+  flex: 1;
+  font-size: 28rpx;
+  color: #333;
+  text-align: right;
+}
+
+.form-value {
+  flex: 1;
+  font-size: 28rpx;
+  color: #999;
+  text-align: right;
+}
+
+.save-btn {
+  margin: 60rpx 30rpx 0;
+  height: 88rpx;
+  background: linear-gradient(135deg, #ff6b35 0%, #ff8c61 100%);
+  color: #fff;
+  font-size: 32rpx;
+  font-weight: bold;
+  border-radius: 44rpx;
+  border: none;
+}
+
+.save-btn::after { border: none; }

@@ -1,0 +1,164 @@
+<!-- pages/user/user.wxml -->
+<view class="container">
+  <!-- 用户信息卡片 -->
+  <view class="user-card" wx:if="{{userInfo}}">
+    <view class="user-info" bindtap="goToUserInfo">
+      <image class="avatar" src="{{userInfo.avatarUrl || '/images/default-avatar.png'}}" mode="aspectFill"></image>
+      <view class="info">
+        <text class="name">{{userInfo.nickName}}</text>
+        <text class="phone">{{userInfo.phone}}</text>
+      </view>
+      <text class="arrow">></text>
+    </view>
+    <view class="member-code">
+      <view class="code-item">
+        <text class="label">会员码</text>
+        <text class="value">{{userInfo.memberCode}}</text>
+      </view>
+      <view class="code-actions">
+<button class="code-btn" wx:if="{{userInfo.isVerifier}}" bindtap="goToVerify">
+  <text class="btn-text">✓ 核销</text>
+</button>
+<button class="code-btn" wx:if="{{userInfo.isPointsAdmin}}" bindtap="goToGivePoints">
+  <text class="btn-text">💰 积分管理</text>
+</button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 未登录状态 -->
+  <view class="no-login" wx:else bindtap="goToLogin">
+    <text class="default-avatar">👤</text>
+    <text class="login-text">点击登录</text>
+  </view>
+
+  <!-- 积分信息 -->
+  <view class="points-card" wx:if="{{userInfo}}">
+    <view class="points-info" bindtap="goToMyPoints">
+      <view class="points-left">
+        <text class="points-label">我的积分</text>
+        <text class="points-value">{{points || 0}}</text>
+      </view>
+      <text class="arrow">></text>
+    </view>
+    <view class="points-actions">
+      <view class="action-item {{hasSignedToday ? 'action-signed' : ''}}" bindtap="signIn">
+        <text class="action-icon">📅</text>
+        <text class="action-text">{{hasSignedToday ? '已签到' : '签到'}}</text>
+      </view>
+      <button class="action-item action-share-btn" open-type="share">
+        <text class="action-icon">📤</text>
+        <text class="action-text">分享</text>
+      </button>
+      <view class="action-item" bindtap="inviteFriend">
+        <text class="action-icon">👥</text>
+        <text class="action-text">邀请</text>
+      </view>
+      <view class="action-item" bindtap="showReceiveQR">
+        <text class="action-icon">🎁</text>
+        <text class="action-text">领积分</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 功能列表 -->
+  <view class="menu-section">
+    <view class="menu-title">我的服务</view>
+    <view class="menu-list">
+      <view class="menu-item" bindtap="goToServiceOrders" wx:if="{{userInfo}}">
+        <view class="menu-left">
+          <text class="menu-icon">🔧</text>
+          <text class="menu-text">服务订单</text>
+        </view>
+        <text class="arrow">></text>
+      </view>
+      <view class="menu-item" bindtap="goToSpecialSignups" wx:if="{{userInfo}}">
+        <view class="menu-left">
+          <text class="menu-icon">🏷️</text>
+          <text class="menu-text">我的报名记录</text>
+        </view>
+        <text class="arrow">></text>
+      </view>
+      <view class="menu-item" bindtap="goToPointRecords" wx:if="{{userInfo}}">
+        <view class="menu-left">
+          <text class="menu-icon">💰</text>
+          <text class="menu-text">积分明细</text>
+        </view>
+        <text class="arrow">></text>
+      </view>
+      <view class="menu-item" bindtap="goToExchangeRecords" wx:if="{{userInfo}}">
+        <view class="menu-left">
+          <text class="menu-icon">🎁</text>
+          <text class="menu-text">积分兑换记录</text>
+        </view>
+        <text class="arrow">></text>
+      </view>
+      <view class="menu-item" bindtap="goToRepairman">
+        <view class="menu-left">
+          <text class="menu-icon">🧰</text>
+          <text class="menu-text">维修师傅入口</text>
+        </view>
+        <text class="arrow">></text>
+      </view>
+    </view>
+  </view>
+
+  <view class="menu-section">
+    <view class="menu-title">其他</view>
+    <view class="menu-list">
+
+      <view class="menu-item" bindtap="contactService">
+        <view class="menu-left">
+          <text class="menu-icon">📞</text>
+          <text class="menu-text">联系客服</text>
+        </view>
+        <text class="arrow">></text>
+      </view>
+      <view class="menu-item" bindtap="goToAbout">
+        <view class="menu-left">
+          <text class="menu-icon">ℹ️</text>
+          <text class="menu-text">关于我们</text>
+        </view>
+        <text class="arrow">></text>
+      </view>
+      <view class="menu-item" bindtap="goToAgreement">
+        <view class="menu-left">
+          <text class="menu-icon">📄</text>
+          <text class="menu-text">用户协议</text>
+        </view>
+        <text class="arrow">></text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 退出登录 -->
+  <view class="logout-section" wx:if="{{userInfo}}">
+    <button class="logout-btn" bindtap="logout">
+  <text class="btn-text">🚪 退出登录</text>
+</button>
+  </view>
+
+  <!-- 领积分二维码弹窗 -->
+  <view class="qr-modal {{showQR ? 'show' : ''}}" bindtap="hideReceiveQR">
+    <view class="qr-content" catchtap="stopPropagation">
+      <view class="qr-header">
+        <text class="qr-title">领取赠送积分</text>
+        <text class="close-btn" bindtap="hideReceiveQR">×</text>
+      </view>
+      
+      <view class="qr-image-wrapper">
+        <canvas type="2d" id="receiveQrCanvas" class="qr-canvas"></canvas>
+      </view>
+      
+      <view class="qr-fallback">
+        <view class="fallback-code-box">
+          <text class="fallback-label">向核销员出示此码</text>
+        </view>
+        <text class="fallback-tip">核销员扫码后即可为您增加积分</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 自定义底部导航 -->
+  <custom-tabbar></custom-tabbar>
+</view>

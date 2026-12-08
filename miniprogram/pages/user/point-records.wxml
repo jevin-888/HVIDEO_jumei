@@ -1,0 +1,43 @@
+<!-- pages/user/point-records.wxml -->
+<view class="container">
+  <!-- 类型筛选 -->
+  <view class="type-tabs">
+    <view class="tab-item {{currentType === '' ? 'active' : ''}}" bindtap="switchType" data-type="">全部</view>
+    <view class="tab-item {{currentType === 'add' ? 'active' : ''}}" bindtap="switchType" data-type="add">增加</view>
+    <view class="tab-item {{currentType === 'subtract' ? 'active' : ''}}" bindtap="switchType" data-type="subtract">扣除</view>
+  </view>
+
+  <!-- 积分明细列表 -->
+  <view class="records-list">
+    <view class="record-item" wx:for="{{records}}" wx:key="index">
+      <view class="record-header">
+        <text class="record-title">{{item.source}}</text>
+        <text class="record-value {{item.type === 'add' ? 'add' : 'subtract'}}">{{item.type === 'add' ? '+' : '-'}}{{item.points}}</text>
+      </view>
+      <view class="record-footer">
+        <text class="record-time">{{item.createTimeText}}</text>
+        <view wx:if="{{item.operator_name}}" class="operator-info">操作人：{{item.operator_name}}</view>
+      </view>
+      <view wx:if="{{item.receiptImage}}" class="receipt-section" bindtap="previewReceipt" data-url="{{item.receiptImage}}">
+        <image class="receipt-image" src="{{item.receiptImage}}" mode="aspectFill" />
+        <text class="receipt-hint">点击查看小票</text>
+      </view>
+    </view>
+
+    <!-- 空状态 -->
+    <view class="empty" wx:if="{{records.length === 0 && !loading}}">
+      <text class="icon icon-record icon-xxl icon-tertiary"></text>
+      <text class="empty-text">暂无积分明细</text>
+    </view>
+
+    <!-- 加载中 -->
+    <view class="loading" wx:if="{{loading}}">
+      <text>加载中...</text>
+    </view>
+
+    <!-- 加载更多 -->
+    <view class="load-more" wx:if="{{hasMore && !loading}}" bindtap="loadMore">
+      <text>加载更多</text>
+    </view>
+  </view>
+</view>

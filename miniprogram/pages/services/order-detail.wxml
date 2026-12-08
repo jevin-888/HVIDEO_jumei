@@ -1,0 +1,137 @@
+<!-- pages/services/order-detail.wxml -->
+<view class="container" wx:if="{{order}}">
+  <!-- 订单状态 -->
+  <view class="status-card status-{{order.status}}">
+    <text class="status-text">{{order.statusText}}</text>
+    <text class="status-desc">{{statusDesc}}</text>
+  </view>
+
+  <!-- 服务信息 -->
+  <view class="info-section">
+    <view class="section-title">服务信息</view>
+    <view class="info-card">
+      <image class="service-image" src="{{order.serviceImage}}" mode="aspectFill" wx:if="{{!order.serviceRemoved}}"></image>
+      <view class="service-info">
+        <text class="service-name {{order.serviceRemoved ? 'removed' : ''}}">{{order.serviceName}}</text>
+        <text class="service-price" wx:if="{{!order.serviceRemoved}}">{{order.servicePrice}}</text>
+        <text class="service-removed-tip" wx:if="{{order.serviceRemoved}}">该服务已下架</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 预约信息 -->
+  <view class="info-section">
+    <view class="section-title">预约信息</view>
+    <view class="detail-list">
+      <view class="detail-item">
+        <text class="detail-label">联系人</text>
+        <text class="detail-value">{{order.name}}</text>
+      </view>
+      <view class="detail-item">
+        <text class="detail-label">联系电话</text>
+        <text class="detail-value">{{order.phone}}</text>
+      </view>
+      <view class="detail-item">
+        <text class="detail-label">维修地址</text>
+        <text class="detail-value">{{order.address}}</text>
+      </view>
+      <view class="detail-item">
+        <text class="detail-label">上门时间</text>
+        <text class="detail-value">{{order.serviceTime}}</text>
+      </view>
+      <view class="detail-item" wx:if="{{order.repairmanName}}">
+        <text class="detail-label">维修师傅</text>
+        <text class="detail-value">{{order.repairmanName}}</text>
+      </view>
+      <view class="detail-item" wx:if="{{order.repairmanSpecialty}}">
+        <text class="detail-label">工种</text>
+        <text class="detail-value">{{order.repairmanSpecialty}}</text>
+      </view>
+      <view class="detail-item" wx:if="{{order.repairmanPhone}}">
+        <text class="detail-label">师傅电话</text>
+        <text class="detail-value" bindtap="callRepairman" data-phone="{{order.repairmanPhone}}" style="color: #1890ff;">{{order.repairmanPhone}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="info-section" wx:if="{{order.remark}}">
+    <view class="section-title">预约留言</view>
+    <text style="white-space: pre-wrap; word-break: break-all;">{{order.remark}}</text>
+  </view>
+
+  <!-- 问题照片 -->
+  <view class="info-section" wx:if="{{order.images && order.images.length > 0}}">
+    <view class="section-title">问题照片</view>
+    <view class="image-grid">
+      <image class="grid-image" src="{{item}}" mode="aspectFill" wx:for="{{order.images}}" wx:key="index" bindtap="previewImage" data-index="{{index}}"></image>
+    </view>
+  </view>
+
+  <view class="info-section" wx:if="{{order.repairBeforeImage || order.repairAfterImage}}">
+    <view class="section-title">维修照片存档</view>
+    <view class="image-grid">
+      <view wx:if="{{order.repairBeforeImage}}" class="result-image-wrap">
+        <image class="grid-image" src="{{order.repairBeforeImage}}" mode="aspectFill" bindtap="previewRepairImage" data-url="{{order.repairBeforeImage}}" />
+        <text>维修前</text>
+      </view>
+      <view wx:if="{{order.repairAfterImage}}" class="result-image-wrap">
+        <image class="grid-image" src="{{order.repairAfterImage}}" mode="aspectFill" bindtap="previewRepairImage" data-url="{{order.repairAfterImage}}" />
+        <text>维修后</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 订单信息 -->
+  <view class="info-section">
+    <view class="section-title">订单信息</view>
+    <view class="detail-list">
+      <view class="detail-item">
+        <text class="detail-label">订单编号</text>
+        <text class="detail-value">{{order.orderId}}</text>
+      </view>
+      <view class="detail-item">
+        <text class="detail-label">下单时间</text>
+        <text class="detail-value">{{order.createTimeText}}</text>
+      </view>
+      <view class="detail-item" wx:if="{{order.completeTime}}">
+        <text class="detail-label">完成时间</text>
+        <text class="detail-value">{{order.completeTimeText}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 评价信息 -->
+  <view class="info-section" wx:if="{{order.review}}">
+    <view class="section-title">评价信息</view>
+    <view class="review-card">
+      <view class="rating-stars">
+        <text class="star {{index < order.rating ? 'active' : ''}}" wx:for="{{[1,2,3,4,5]}}" wx:key="index">★</text>
+      </view>
+      <text class="review-text">{{order.review}}</text>
+    </view>
+  </view>
+
+  <!-- 底部操作栏 -->
+  <view class="bottom-bar" wx:if="{{(order.status === 3 && !order.needsRepairPhotos) || (order.status === 5 && !order.review)}}">
+    <button class="action-btn pay-btn" wx:if="{{order.status === 3}}" bindtap="openPaymentQrCode">扫码支付</button>
+    <button class="action-btn" wx:if="{{order.status === 3}}" bindtap="completeOrder">确认完成</button>
+    <button class="action-btn" wx:if="{{order.status === 5 && !order.review}}" bindtap="reviewOrder">评价订单</button>
+  </view>
+
+  <!-- 扫码支付弹窗 -->
+  <view wx:if="{{paymentQrVisible}}" class="payment-modal">
+    <view class="payment-mask" bindtap="closePaymentQrCode"></view>
+    <view class="payment-panel">
+      <view class="payment-title">扫码支付</view>
+      <view class="payment-remark">{{paymentRemark}}</view>
+      <image class="payment-qrcode" src="{{paymentQrCode}}" mode="aspectFit" bindtap="previewPaymentQrCode"></image>
+      <view class="payment-tip">点击二维码可放大查看</view>
+      <view class="payment-amount" wx:if="{{order.amount != null || order.finalPrice != null}}">
+        支付金额：¥{{order.amount != null ? order.amount : order.finalPrice}}
+      </view>
+      <view class="payment-actions">
+        <button class="payment-cancel" bindtap="closePaymentQrCode">关闭</button>
+      </view>
+    </view>
+  </view>
+</view>

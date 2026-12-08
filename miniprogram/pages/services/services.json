@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "维保服务",
+  "enablePullDownRefresh": true,
+  "usingComponents": {
+    "custom-tabbar": "/components/custom-tabbar/custom-tabbar"
+  }
+}

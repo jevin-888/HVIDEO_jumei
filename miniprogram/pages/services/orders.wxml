@@ -1,0 +1,82 @@
+<!-- pages/services/orders.wxml -->
+<view class="container" style="padding-bottom: 120rpx;">
+  <!-- 订单状态筛选 -->
+  <view class="status-tabs">
+    <view class="tab-item {{currentStatus === '' ? 'active' : ''}}" bindtap="switchStatus" data-status="">全部</view>
+    <view class="tab-item {{currentStatus === '0' ? 'active' : ''}}" bindtap="switchStatus" data-status="0">待接单</view>
+    <view class="tab-item {{currentStatus === '1' ? 'active' : ''}}" bindtap="switchStatus" data-status="1">已接单</view>
+    <view class="tab-item {{currentStatus === '2' ? 'active' : ''}}" bindtap="switchStatus" data-status="2">维修中</view>
+    <view class="tab-item {{currentStatus === '3' ? 'active' : ''}}" bindtap="switchStatus" data-status="3">待付款</view>
+    <view class="tab-item {{currentStatus === '4' || currentStatus === '5' ? 'active' : ''}}" bindtap="switchStatus" data-status="4">订单已完结</view>
+  </view>
+
+  <!-- 订单列表 -->
+  <view class="orders-list">
+    <view class="order-item" wx:for="{{orders}}" wx:key="_id" bindtap="goToDetail" data-id="{{item._id}}">
+      <view class="order-header">
+        <text class="order-service">{{item.serviceName}}</text>
+        <text class="order-status status-{{item.status}}">{{item.statusText}}</text>
+      </view>
+
+      <view class="order-body">
+        <image class="order-image" src="{{item.serviceImage}}" mode="aspectFill" wx:if="{{!item.serviceRemoved}}"></image>
+        <view class="order-info">
+          <view class="info-row">
+            <text class="info-label">联系人:</text>
+            <text class="info-value">{{item.name}}</text>
+          </view>
+          <view class="info-row">
+            <text class="info-label">电话:</text>
+            <text class="info-value">{{item.phone}}</text>
+          </view>
+          <view class="info-row">
+            <text class="info-label">时间:</text>
+            <text class="info-value">{{item.serviceTime}}</text>
+          </view>
+          <view class="info-row" wx:if="{{item.repairmanSpecialty}}">
+            <text class="info-label">工种:</text>
+            <text class="info-value">{{item.repairmanSpecialty}}</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="order-footer">
+        <text class="order-time">{{item.createTimeText}}</text>
+        <view class="order-actions" wx:if="{{(item.status === 3 && !item.needsRepairPhotos) || item.status === 4}}">
+          <button class="action-btn pay-btn" wx:if="{{item.status === 3}}" catchtap="openPaymentQrCode" data-id="{{item._id}}">扫码支付</button>
+          <button class="action-btn" catchtap="completeOrder" data-id="{{item._id}}">确认完成</button>
+        </view>
+        <view wx:if="{{item.needsRepairPhotos}}">等待维修师傅存档维修照片</view>
+        <view class="order-actions" wx:if="{{item.status === 5 && !item.review}}">
+          <button class="action-btn" catchtap="reviewOrder" data-id="{{item._id}}">评价</button>
+        </view>
+      </view>
+    </view>
+
+    <!-- 空状态 -->
+    <view class="empty" wx:if="{{orders.length === 0 && !loading}}">
+      <text class="icon icon-service icon-xxl icon-tertiary"></text>
+      <text class="empty-text">暂无订单</text>
+    </view>
+
+    <!-- 加载中 -->
+    <view class="loading" wx:if="{{loading}}">
+      <text>加载中...</text>
+    </view>
+  </view>
+
+  <!-- 扫码支付弹窗 -->
+  <view wx:if="{{paymentQrVisible}}" class="payment-modal">
+    <view class="payment-mask" bindtap="closePaymentQrCode"></view>
+    <view class="payment-panel">
+      <view class="payment-title">扫码支付</view>
+      <view class="payment-remark">{{paymentRemark}}</view>
+      <image class="payment-qrcode" src="{{paymentQrCode}}" mode="aspectFit" bindtap="previewPaymentQrCode"></image>
+      <view class="payment-tip">点击二维码可放大查看</view>
+      <view class="payment-amount" wx:if="{{paymentAmount}}">支付金额：¥{{paymentAmount}}</view>
+      <view class="payment-actions">
+        <button class="payment-cancel" bindtap="closePaymentQrCode">关闭</button>
+      </view>
+    </view>
+  </view>
+</view>

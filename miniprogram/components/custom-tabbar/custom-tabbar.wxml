@@ -1,0 +1,16 @@
+<!--components/custom-tabbar/custom-tabbar.wxml-->
+<view class="tab-bar">
+  <view
+    wx:for="{{tabList}}"
+    wx:key="pagePath"
+    class="tab-item {{selected === index ? 'active' : ''}}"
+    bindtap="switchTab"
+    data-index="{{index}}"
+    data-path="{{item.pagePath}}"
+  >
+    <view class="tab-icon">
+      <view class="icon-{{item.iconName}} {{selected === index ? 'active' : ''}}"></view>
+    </view>
+    <view class="tab-text">{{item.text}}</view>
+  </view>
+</view>

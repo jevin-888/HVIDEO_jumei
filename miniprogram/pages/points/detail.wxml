@@ -1,0 +1,44 @@
+<!-- pages/points/detail.wxml -->
+<view class="container" wx:if="{{product}}">
+  <!-- 商品图片 -->
+  <view class="images-section">
+    <swiper class="images-swiper" indicator-dots autoplay circular interval="3000">
+      <swiper-item wx:for="{{productImages}}" wx:key="index">
+        <image class="product-detail-image" src="{{item}}" mode="aspectFill" bindtap="previewImage" data-index="{{index}}"></image>
+      </swiper-item>
+    </swiper>
+  </view>
+
+  <!-- 商品信息 -->
+  <view class="info-section">
+    <view class="product-header">
+      <text class="product-title">{{product.name}}</text>
+      <view class="product-points-box">
+        <text class="product-points">{{product.points}}</text>
+        <text class="points-unit">积分</text>
+      </view>
+    </view>
+    <view class="product-meta">
+      <text class="meta-item">库存: {{product.stock}}</text>
+      <text class="meta-item">分类: {{product.categoryName}}</text>
+    </view>
+  </view>
+
+  <!-- 商品详情 -->
+  <view class="detail-section">
+    <view class="section-title">商品详情</view>
+    <view class="detail-content">
+      <rich-text nodes="{{product.detail}}"></rich-text>
+    </view>
+  </view>
+
+  <!-- 底部操作栏 -->
+  <view class="bottom-bar">
+    <view class="points-box">
+      <text class="points-label">所需积分</text>
+      <text class="points-value">{{product.points}}</text>
+      <text class="points-unit">积分</text>
+    </view>
+    <button class="exchange-btn" bindtap="goToExchange">🎁 立即兑换</button>
+  </view>
+</view>

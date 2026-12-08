@@ -1,0 +1,227 @@
+/* pages/merchants/detail.wxss */
+.merchant-detail-page {
+  min-height: 100vh;
+  background-color: #f5f5f5;
+}
+
+/* 加载状态 */
+.loading-state,
+.error-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 150rpx 30rpx;
+  text-align: center;
+}
+
+.loading-spinner {
+  width: 80rpx;
+  height: 80rpx;
+  border: 8rpx solid #e0e0e0;
+  border-top: 8rpx solid #ff6b35;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-bottom: 40rpx;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.loading-text,
+.error-text {
+  font-size: 30rpx;
+  color: #999;
+}
+
+.error-state image {
+  width: 250rpx;
+  height: 250rpx;
+  margin-bottom: 40rpx;
+}
+
+.error-btn {
+  background-color: #ff6b35;
+  color: #fff;
+  border-radius: 50rpx;
+  padding: 20rpx 60rpx;
+  font-size: 28rpx;
+  margin-top: 40rpx;
+}
+
+/* 商家头部 */
+.merchant-header {
+  background: linear-gradient(135deg, #ff6b35 0%, #ff8c5a 100%);
+  padding: 40rpx 30rpx;
+  display: flex;
+  align-items: center;
+  border-radius: 0 0 30rpx 30rpx;
+}
+
+.merchant-logo-large {
+  width: 160rpx;
+  height: 160rpx;
+  border-radius: 20rpx;
+  margin-right: 30rpx;
+  border: 4rpx solid rgba(255, 255, 255, 0.3);
+}
+
+.merchant-header-info {
+  flex: 1;
+}
+
+.merchant-name-large {
+  display: block;
+  font-size: 42rpx;
+  font-weight: 600;
+  color: #fff;
+  margin-bottom: 15rpx;
+}
+
+.merchant-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10rpx;
+}
+
+.merchant-floor-tag,
+.merchant-category-tag {
+  padding: 6rpx 20rpx;
+  border-radius: 20rpx;
+  font-size: 24rpx;
+}
+
+.merchant-floor-tag {
+  background-color: rgba(255, 255, 255, 0.3);
+  color: #fff;
+}
+
+.merchant-category-tag {
+  background-color: rgba(255, 255, 255, 0.2);
+  color: rgba(255, 255, 255, 0.9);
+}
+
+/* 信息卡片 */
+.info-card {
+  background-color: #fff;
+  margin: 30rpx;
+  border-radius: 20rpx;
+  padding: 30rpx;
+  box-shadow: 0 8rpx 30rpx rgba(0, 0, 0, 0.05);
+}
+
+.info-section {
+  margin-bottom: 30rpx;
+}
+
+.info-section:last-child {
+  margin-bottom: 0;
+}
+
+.info-title {
+  display: block;
+  font-size: 32rpx;
+  font-weight: 500;
+  color: #333;
+  margin-bottom: 15rpx;
+}
+
+.info-content {
+  display: block;
+  font-size: 28rpx;
+  color: #666;
+  line-height: 1.6;
+}
+
+/* 电话部分 */
+.phone-section {
+  display: flex;
+  align-items: center;
+  background-color: #f8f8f8;
+  border-radius: 15rpx;
+  padding: 20rpx;
+  margin-top: 10rpx;
+}
+
+.phone-icon {
+  font-size: 36rpx;
+  margin-right: 15rpx;
+}
+
+.phone-number {
+  font-size: 30rpx;
+  color: #333;
+  flex: 1;
+}
+
+.phone-hint {
+  font-size: 24rpx;
+  color: #ff6b35;
+  background-color: rgba(255, 107, 53, 0.1);
+  padding: 6rpx 15rpx;
+  border-radius: 15rpx;
+}
+
+/* 位置部分 */
+.location-section {
+  display: flex;
+  align-items: center;
+  background-color: #f8f8f8;
+  border-radius: 15rpx;
+  padding: 20rpx;
+  margin-top: 10rpx;
+}
+
+.location-icon {
+  font-size: 36rpx;
+  margin-right: 15rpx;
+}
+
+.location-address {
+  font-size: 28rpx;
+  color: #333;
+  flex: 1;
+  line-height: 1.4;
+}
+
+.location-hint {
+  font-size: 24rpx;
+  color: #4caf50;
+  background-color: rgba(76, 175, 80, 0.1);
+  padding: 6rpx 15rpx;
+  border-radius: 15rpx;
+}
+
+/* 特色服务 */
+.features-section {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15rpx;
+  margin-top: 10rpx;
+}
+
+.feature-tag {
+  padding: 8rpx 20rpx;
+  background-color: #e8f5e9;
+  color: #2e7d32;
+  border-radius: 20rpx;
+  font-size: 24rpx;
+}
+
+/* 操作栏 */
+.action-bar {
+  padding: 40rpx 30rpx;
+  background-color: #fff;
+  border-top: 1rpx solid #e0e0e0;
+}
+
+.back-btn {
+  background-color: #ff6b35;
+  color: #fff;
+  border-radius: 50rpx;
+  font-size: 32rpx;
+  padding: 25rpx 0;
+  width: 100%;
+}

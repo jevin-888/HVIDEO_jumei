@@ -1,0 +1,102 @@
+<!--pages/merchants/list.wxml-->
+<view class="merchants-page">
+
+  <!-- 搜索框 -->
+  <view class="search-section">
+    <view class="search-box">
+      <text class="search-icon">🔍</text>
+      <input class="search-input" placeholder="搜品牌" bindinput="onSearchInput" value="{{searchKeyword}}" />
+    </view>
+  </view>
+
+  <!-- 分类标签 -->
+  <view class="category-tabs">
+    <scroll-view class="tabs-scroll" scroll-x show-scrollbar="{{false}}">
+      <view 
+        class="tab-item {{currentCategory === 'all' ? 'active' : ''}}"
+        bindtap="onCategoryChange"
+        data-category="all"
+      >
+        全部
+      </view>
+      <view 
+        class="tab-item {{currentCategory === item ? 'active' : ''}}"
+        wx:for="{{categories}}"
+        wx:key="index"
+        bindtap="onCategoryChange"
+        data-category="{{item}}"
+      >
+        {{item}}
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 主内容区 -->
+  <view class="main-content">
+    <!-- 左侧楼层导航 -->
+    <scroll-view class="floor-nav" scroll-y show-scrollbar="{{false}}">
+      <view 
+        class="floor-item {{currentFloor === 'all' ? 'active' : ''}}"
+        bindtap="onFloorChange"
+        data-floor="all"
+      >
+        全部
+      </view>
+      <view 
+        class="floor-item {{currentFloor === item ? 'active' : ''}}"
+        wx:for="{{floors}}"
+        wx:key="index"
+        bindtap="onFloorChange"
+        data-floor="{{item}}"
+      >
+        {{item}}
+      </view>
+    </scroll-view>
+
+    <!-- 右侧商家列表 -->
+    <scroll-view class="merchants-list" scroll-y enhanced="{{true}}" bounces="{{true}}" show-scrollbar="{{false}}">
+      <view 
+        class="merchant-card"
+        wx:for="{{merchants}}"
+        wx:key="_id"
+        wx:for-index="idx"
+        bindtap="onMerchantTap"
+        data-item="{{item}}"
+      >
+        <image 
+          class="merchant-image" 
+          src="{{item.logo}}" 
+          mode="aspectFill"
+          data-index="{{idx}}"
+          binderror="onImageError"
+        ></image>
+        <view class="merchant-info">
+          <view class="merchant-name">{{item.name}}</view>
+          <view class="merchant-phone" wx:if="{{item.phone}}" catchtap="onPhoneTap" data-phone="{{item.phone}}">
+            <text class="phone-icon">📞</text>
+            <text class="phone-text">{{item.phone}}</text>
+          </view>
+          <view class="merchant-tags">
+            <text class="tag" wx:for="{{item.tags}}" wx:key="index" wx:for-item="tag">{{tag}}</text>
+          </view>
+          <view class="merchant-badge" wx:if="{{item.badge}}">{{item.badge}}</view>
+        </view>
+      </view>
+
+      <!-- 空状态 -->
+      <view class="empty-state" wx:if="{{!loading && merchants.length === 0}}">
+        <text class="empty-icon">🏪</text>
+        <text class="empty-text">暂无商家</text>
+      </view>
+
+      <!-- 加载状态 -->
+      <view class="loading-state" wx:if="{{loading}}">
+        <text>加载中...</text>
+      </view>
+      <view class="merchants-bottom-spacer"></view>
+    </scroll-view>
+  </view>
+
+  <!-- 自定义底部导航 -->
+  <custom-tabbar></custom-tabbar>
+</view>

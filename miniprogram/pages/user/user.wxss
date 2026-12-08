@@ -1,0 +1,402 @@
+/* pages/user/user.wxss */
+.container {
+  min-height: 100vh;
+  background: #f5f5f5;
+  padding-bottom: 160rpx;
+}
+
+/* 用户信息卡片 */
+.user-card {
+  margin: 20rpx 30rpx;
+  background: linear-gradient(135deg, #ff6b35 0%, #ff8c61 100%);
+  border-radius: 16rpx;
+  padding: 40rpx 30rpx 30rpx;
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+  margin-bottom: 30rpx;
+}
+
+.avatar {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 50%;
+  background: #fff;
+  margin-right: 20rpx;
+}
+
+.info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.name {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #fff;
+  margin-bottom: 8rpx;
+}
+
+.phone {
+  font-size: 26rpx;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.arrow {
+  font-size: 32rpx;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.member-code {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 12rpx;
+  padding: 20rpx;
+}
+
+.code-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16rpx;
+}
+
+.code-item:last-child {
+  margin-bottom: 0;
+}
+
+.label {
+  font-size: 26rpx;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.value {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #fff;
+}
+
+.code-actions {
+  display: flex;
+  gap: 16rpx;
+}
+
+.code-btn {
+  flex: 1;
+  height: 60rpx;
+  background: #fff;
+  color: #ff6b35;
+  font-size: 24rpx;
+  border-radius: 30rpx;
+  border: none;
+  padding: 0 16rpx;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.code-btn::after {
+  border: none;
+}
+
+.code-btn text {
+  margin: 0 !important;
+  display: flex;
+  align-items: center;
+  gap: 4rpx;
+}
+
+/* 未登录 */
+.no-login {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 80rpx 0;
+  margin: 20rpx 30rpx;
+  background: linear-gradient(135deg, #ff6b35 0%, #ff8c61 100%);
+  border-radius: 16rpx;
+}
+
+.default-avatar {
+  width: 120rpx;
+  height: 120rpx;
+  line-height: 120rpx;
+  text-align: center;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+  margin-bottom: 20rpx;
+  font-size: 80rpx;
+}
+
+.login-text {
+  font-size: 32rpx;
+  color: #fff;
+}
+
+/* 积分卡片 */
+.points-card {
+  margin: 0 30rpx 20rpx;
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 30rpx;
+}
+
+.points-info {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24rpx;
+}
+
+.points-left {
+  flex: 1;
+}
+
+.points-label {
+  display: block;
+  font-size: 26rpx;
+  color: #666;
+  margin-bottom: 8rpx;
+}
+
+.points-value {
+  display: block;
+  font-size: 48rpx;
+  font-weight: bold;
+  color: #ff6b35;
+}
+
+.points-actions {
+  display: flex;
+  border-top: 1rpx solid #f0f0f0;
+  padding-top: 24rpx;
+}
+
+.action-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 16rpx 0;
+  transition: all 0.3s;
+}
+
+/* 已签到状态 */
+.action-item.action-signed {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.action-item.action-signed .action-icon {
+  filter: grayscale(100%);
+}
+
+.action-item.action-signed .action-text {
+  color: #999;
+}
+
+.action-icon {
+  font-size: 40rpx;
+  margin-bottom: 8rpx;
+  line-height: 1;
+}
+
+.action-text {
+  font-size: 24rpx;
+  color: #666;
+  line-height: 1;
+}
+
+.action-share-btn {
+  background: transparent;
+  border: none;
+  margin: 0;
+  line-height: inherit;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: auto;
+  min-height: auto;
+  width: auto;
+  overflow: visible;
+}
+
+.action-share-btn::after { 
+  border: none; 
+}
+
+
+
+
+
+/* 菜单列表 */
+.menu-section {
+  margin: 0 30rpx 20rpx;
+  background: #fff;
+  border-radius: 16rpx;
+  overflow: hidden;
+}
+
+.menu-title {
+  padding: 24rpx 30rpx 16rpx;
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.menu-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 28rpx 30rpx;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.menu-item:last-child {
+  border-bottom: none;
+}
+
+.menu-left {
+  display: flex;
+  align-items: center;
+}
+
+.menu-icon {
+  font-size: 36rpx;
+  margin-right: 16rpx;
+}
+
+.menu-text {
+  font-size: 28rpx;
+  color: #333;
+}
+
+/* 退出登录 */
+.logout-section {
+  margin: 0 30rpx;
+}
+
+.logout-btn {
+  width: 100%;
+  height: 88rpx;
+  background: #fff;
+  color: #f5222d;
+  font-size: 32rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8rpx;
+  border-radius: 44rpx;
+  border: none;
+  padding: 0 20rpx;
+  white-space: nowrap;
+}
+
+.logout-btn text {
+  margin: 0 !important;
+}
+
+.logout-btn::after {
+  border: none;
+}
+
+/* 领积分二维码弹窗 */
+.qr-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+  visibility: hidden;
+  opacity: 0;
+  transition: all 0.3s ease;
+}
+
+.qr-modal.show {
+  visibility: visible;
+  opacity: 1;
+}
+
+.qr-content {
+  width: 600rpx;
+  background: #fff;
+  border-radius: 24rpx;
+  padding: 40rpx;
+  box-sizing: border-box;
+  transform: translateY(40rpx);
+  transition: all 0.3s ease;
+}
+
+.qr-modal.show .qr-content {
+  transform: translateY(0);
+}
+
+.qr-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 40rpx;
+}
+
+.qr-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.close-btn {
+  font-size: 48rpx;
+  color: #999;
+  line-height: 1;
+  padding: 0 10rpx;
+}
+
+.qr-image-wrapper {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 40rpx;
+  background: #f8f8f8;
+  padding: 20rpx;
+  border-radius: 12rpx;
+}
+
+.qr-canvas {
+  width: 200px;
+  height: 200px;
+}
+
+.qr-fallback {
+  text-align: center;
+}
+
+.fallback-code-box {
+  background: #f5f5f5;
+  padding: 20rpx;
+  border-radius: 8rpx;
+  margin-bottom: 16rpx;
+}
+
+.fallback-label {
+  font-size: 24rpx;
+  color: #666;
+  margin-bottom: 8rpx;
+  display: block;
+}
+
+.fallback-tip {
+  font-size: 24rpx;
+  color: #999;
+}

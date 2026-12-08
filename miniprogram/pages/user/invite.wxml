@@ -1,0 +1,84 @@
+<view class="invite-page">
+
+  
+  <scroll-view scroll-y class="content">
+    <view class="invite-reward">
+      <text class="icon icon-give icon-lg icon-primary"></text>
+      <text class="reward-text">{{rewardPoints === null ? '邀请好友注册' : '邀请成功，双方各得' + rewardPoints + '积分'}}</text>
+    </view>
+    
+    <view class="invite-info">
+      <view class="info-item">
+        <text class="label">我的邀请码</text>
+        <view class="code-wrap">
+          <text class="code">{{inviteCode}}</text>
+          <text class="copy-link" bindtap="copyInviteCode">复制</text>
+        </view>
+      </view>
+      <view class="info-item" wx:if="{{inviteUrl}}">
+        <text class="label">邀请链接</text>
+        <view class="code-wrap">
+          <text class="code url-text">{{inviteUrl}}</text>
+          <text class="copy-link" bindtap="copyInviteUrl">复制链接</text>
+        </view>
+      </view>
+    </view>
+    
+    <view class="qrcode-section">
+      <image class="qrcode" src="{{qrcodeUrl}}" mode="aspectFit"></image>
+      <text class="qrcode-tip">扫描二维码邀请好友</text>
+    </view>
+    
+    <view class="share-buttons">
+      <button class="share-btn" open-type="share">
+        <text class="icon icon-wechat icon-lg icon-primary"></text>
+        <text class="btn-text">分享给好友</text>
+      </button>
+      
+      <button class="share-btn" bindtap="saveQRCode">
+        <text class="icon icon-success icon-lg icon-primary"></text>
+        <text class="btn-text">保存二维码</text>
+      </button>
+    </view>
+    
+    <view class="stats-section">
+      <text class="section-title">邀请统计</text>
+      <view class="stats-grid">
+        <view class="stat-item">
+          <text class="stat-value">{{inviteCount}}</text>
+          <text class="stat-label">邀请人数</text>
+        </view>
+        <view class="stat-item">
+          <text class="stat-value">{{totalPoints}}</text>
+          <text class="stat-label">获得积分</text>
+        </view>
+      </view>
+    </view>
+    
+    <view class="rules-section">
+      <text class="section-title">活动规则</text>
+      <view class="rule-list">
+        <view class="rule-item">
+          <text class="rule-index">1</text>
+          <text class="rule-text">分享邀请链接或二维码给好友</text>
+        </view>
+        <view class="rule-item">
+          <text class="rule-index">2</text>
+          <text class="rule-text">好友通过邀请链接注册并登录小程序</text>
+        </view>
+        <view class="rule-item">
+          <text class="rule-index">3</text>
+          <text class="rule-text">{{rewardPoints === null ? '奖励以当前积分规则为准' : '双方各获得' + rewardPoints + '积分奖励'}}</text>
+        </view>
+        <view class="rule-item">
+          <text class="rule-index">4</text>
+          <text class="rule-text">积分实时到账,可立即使用</text>
+        </view>
+        <view class="rule-item">
+          <text class="rule-index">5</text>
+          <text class="rule-text">邀请人数无上限,邀请越多获得越多</text>
+        </view>
+      </view>
+    </view>
+  </scroll-view>
+</view>

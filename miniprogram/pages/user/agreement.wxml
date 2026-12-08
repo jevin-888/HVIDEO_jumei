@@ -1,0 +1,70 @@
+<view class="agreement-page">
+  <scroll-view scroll-y class="content">
+    <view class="section">
+      <text class="section-title">1. 服务条款的确认和接纳</text>
+      <text class="section-content">欢迎使用居美建材家居广场小程序(以下简称"本小程序")。在使用本小程序之前,请您仔细阅读本协议的全部内容,特别是免除或者限制责任的条款。</text>
+    </view>
+    
+    <view class="section">
+      <text class="section-title">2. 服务内容</text>
+      <text class="section-content">本小程序为用户提供以下服务:</text>
+      <text class="list-item">• 商场信息浏览</text>
+      <text class="list-item">• 品牌商家查询</text>
+      <text class="list-item">• 维保服务预约</text>
+      <text class="list-item">• 积分商城兑换</text>
+      <text class="list-item">• 会员积分管理</text>
+    </view>
+    
+    <view class="section">
+      <text class="section-title">3. 用户注册与账号</text>
+      <text class="section-content">用户通过微信授权登录本小程序,即表示用户同意本协议。用户应妥善保管自己的账号信息,对使用该账号所进行的一切活动负全部责任。</text>
+    </view>
+    
+    <view class="section">
+      <text class="section-title">4. 用户行为规范</text>
+      <text class="section-content">用户在使用本小程序时,必须遵守以下规定:</text>
+      <text class="list-item">• 不得利用本小程序从事违法活动</text>
+      <text class="list-item">• 不得发布虚假、误导性信息</text>
+      <text class="list-item">• 不得干扰或破坏本小程序的正常运行</text>
+      <text class="list-item">• 不得侵犯他人合法权益</text>
+    </view>
+    
+    <view class="section">
+      <text class="section-title">5. 积分规则</text>
+      <text class="section-content">本小程序的积分获取和使用规则如下:</text>
+      <text class="list-item">• 消费、签到、分享、邀请的奖励及有效期以积分规则页当前配置为准。</text>
+    </view>
+    
+    <view class="section">
+      <text class="section-title">6. 隐私保护</text>
+      <text class="section-content">本小程序将严格保护用户的个人信息安全,不会向任何第三方泄露用户的个人信息,除非获得用户明确同意或法律法规要求。</text>
+    </view>
+    
+    <view class="section">
+      <text class="section-title">7. 免责条款</text>
+      <text class="section-content">因以下情况导致本小程序无法正常运行的,本小程序不承担责任:</text>
+      <text class="list-item">• 因自然灾害、战争等不可抗力因素</text>
+      <text class="list-item">• 因黑客攻击、计算机病毒等</text>
+      <text class="list-item">• 因用户操作不当或网络问题</text>
+    </view>
+    
+    <view class="section">
+      <text class="section-title">8. 协议修改</text>
+      <text class="section-content">本小程序有权根据需要修改本协议条款,修改后的协议一旦公布即代替原协议,恕不再另行通知。</text>
+    </view>
+    
+    <view class="section">
+      <text class="section-title">9. 法律适用</text>
+      <text class="section-content">本协议的订立、执行和争议解决均适用中华人民共和国法律。</text>
+    </view>
+    
+    <view class="section">
+      <text class="section-title">10. 联系方式</text>
+      <text class="section-content">如有任何疑问,请联系我们的客服。</text>
+    </view>
+    
+    <view class="footer">
+      <text class="update-time">最后更新时间:{{updateTime}}</text>
+    </view>
+  </scroll-view>
+</view>

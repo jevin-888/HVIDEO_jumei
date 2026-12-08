@@ -1,0 +1,65 @@
+<!-- pages/user/points-balance.wxml -->
+<view class="container">
+  <!-- 积分余额 -->
+  <view class="balance-card">
+    <view class="balance-header">
+      <text class="balance-label">我的积分</text>
+    </view>
+    <view class="balance-value-section">
+      <text class="balance-value">{{points || 0}}</text>
+      <text class="balance-unit">积分</text>
+    </view>
+    <view class="balance-tips">
+      <text class="tip-item">每日签到</text>
+      <text class="tip-item">分享活动</text>
+      <text class="tip-item">奖励以当前规则为准</text>
+    </view>
+  </view>
+
+  <!-- 快捷操作 -->
+  <view class="actions-section">
+    <view class="action-item" bindtap="goToSignIn" wx:if="{{!hasSignedToday}}">
+      <text class="action-icon">📅</text>
+      <text class="action-text">每日签到</text>
+    </view>
+    <view class="action-item signed-in" wx:if="{{hasSignedToday}}">
+      <text class="action-icon">✓</text>
+      <text class="action-text">今日已签</text>
+    </view>
+    <view class="action-item" bindtap="goToShare">
+      <text class="action-icon">📤</text>
+      <text class="action-text">分享获得</text>
+    </view>
+    <view class="action-item" bindtap="goToInvite">
+      <text class="action-icon">👥</text>
+      <text class="action-text">邀请好友</text>
+    </view>
+  </view>
+
+  <!-- 积分明细 -->
+  <view class="records-section">
+    <view class="section-header">
+      <text class="section-title">积分明细</text>
+      <view class="view-all" bindtap="goToAllRecords">
+        <text>全部</text>
+        <text class="arrow">></text>
+      </view>
+    </view>
+
+    <view class="records-list">
+      <view class="record-item" wx:for="{{records}}" wx:key="index">
+        <view class="record-left">
+          <text class="record-title">{{item.source}}</text>
+          <text class="record-time">{{item.createTimeText}}</text>
+        </view>
+        <text class="record-value {{item.type === 'add' ? 'add' : 'subtract'}}">{{item.type === 'add' ? '+' : '-'}}{{item.points}}</text>
+      </view>
+
+      <!-- 空状态 -->
+      <view class="empty" wx:if="{{records.length === 0}}">
+        <text class="icon icon-points icon-xxl icon-tertiary"></text>
+        <text class="empty-text">暂无积分明细</text>
+      </view>
+    </view>
+  </view>
+</view>

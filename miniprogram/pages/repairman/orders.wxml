@@ -1,0 +1,79 @@
+<view class="container">
+  <view class="header">
+    <text class="title">我的工单</text>
+    <view class="header-actions">
+      <text class="logout" bindtap="showPasswordModal">改密码</text>
+      <text class="logout" bindtap="logout">退出</text>
+    </view>
+  </view>
+
+  <view wx:if="{{orders.length === 0 && !loading}}" class="empty">暂无工单</view>
+
+  <view class="order-card" wx:for="{{orders}}" wx:key="_id">
+    <view class="order-head">
+      <text class="service-name">{{item.serviceName || '服务订单'}}</text>
+      <text class="status status-{{item.status}}">{{item.statusText}}</text>
+    </view>
+    <view class="row"><text class="label">订单号</text><text>{{item.orderNo || '-'}}</text></view>
+    <view class="row"><text class="label">金额</text><text class="amount">¥{{item.amountText}}</text></view>
+    <view class="row"><text class="label">联系人</text><text>{{item.contactName || '-'}}</text></view>
+    <view class="row"><text class="label">电话</text><text class="phone" bindtap="callPhone" data-phone="{{item.contactPhone}}">{{item.contactPhone || '-'}}</text></view>
+    <view class="row"><text class="label">地址</text><text>{{item.address || '-'}}</text></view>
+    <view class="row"><text class="label">预约</text><text>{{item.appointmentTimeText}}</text></view>
+    <view class="row" wx:if="{{item.remark}}"><text class="label">备注</text><text>{{item.remark}}</text></view>
+    <view class="order-photo-section" wx:if="{{item.problemImages.length}}">
+      <view class="photo-heading">客户问题照片</view>
+      <view class="order-photo-grid">
+        <image wx:for="{{item.problemImages}}" wx:for-item="photo" wx:key="*this" class="order-photo" src="{{photo}}" mode="aspectFill" bindtap="previewOrderImage" data-url="{{photo}}" data-urls="{{item.problemImages}}" />
+      </view>
+    </view>
+    <view class="order-photo-section" wx:if="{{item.repairBeforeUrl || item.repairAfterUrl || item.canTakeBefore || item.canTakeAfter}}">
+      <view class="photo-heading">维修照片存档</view>
+      <view class="order-photo-grid">
+        <view wx:if="{{item.repairBeforeUrl || item.canTakeBefore}}" class="repair-photo">
+          <text>维修前</text>
+          <image wx:if="{{item.repairBeforeUrl}}" class="order-photo" src="{{item.repairBeforeUrl}}" mode="aspectFill" bindtap="previewOrderImage" data-url="{{item.repairBeforeUrl}}" />
+          <button wx:if="{{item.canTakeBefore}}" size="mini" bindtap="chooseRepairPhoto" data-stage="before" data-id="{{item._id}}">{{item.repairBeforeUrl ? '重拍' : '拍照'}}</button>
+        </view>
+        <view wx:if="{{item.repairAfterUrl || item.canTakeAfter}}" class="repair-photo">
+          <text>维修后</text>
+          <image wx:if="{{item.repairAfterUrl}}" class="order-photo" src="{{item.repairAfterUrl}}" mode="aspectFill" bindtap="previewOrderImage" data-url="{{item.repairAfterUrl}}" />
+          <button wx:if="{{item.canTakeAfter}}" size="mini" bindtap="chooseRepairPhoto" data-stage="after" data-id="{{item._id}}">{{item.repairAfterUrl ? '重拍' : '拍照'}}</button>
+        </view>
+      </view>
+      <view wx:if="{{(item.status === 2 || item.status === 3) && !item.photosReady}}" class="photo-tip">维修前、维修后照片存档后可收款</view>
+    </view>
+    <view class="actions">
+      <button wx:if="{{item.status === 1}}" size="mini" type="primary" bindtap="startOrder" data-id="{{item._id}}">进入作业中</button>
+      <button wx:if="{{(item.status === 2 || item.status === 3) && item.photosReady}}" size="mini" type="primary" bindtap="showPaymentQrCode" data-id="{{item._id}}">{{item.status === 3 ? '重新扫码' : '完成作业并收款'}}</button>
+    </view>
+  </view>
+
+  <view wx:if="{{paymentQrVisible}}" class="payment-modal">
+    <view class="payment-mask" bindtap="closePaymentQrCode"></view>
+    <view class="payment-panel">
+      <view class="payment-title">扫码支付</view>
+      <view class="payment-remark">{{paymentRemark}}</view>
+      <image class="payment-qrcode" src="{{paymentQrCode}}" mode="aspectFit" bindtap="previewPaymentQrCode"></image>
+      <view class="payment-tip">点击二维码可放大查看</view>
+      <view class="payment-actions">
+        <button class="payment-cancel" bindtap="closePaymentQrCode">取消</button>
+        <button wx:if="{{pendingFinishOrderId}}" class="payment-confirm" bindtap="confirmPaymentFinish">确认已收款</button>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{passwordModalVisible}}" class="payment-modal">
+    <view class="payment-mask" bindtap="closePasswordModal"></view>
+    <view class="payment-panel password-panel">
+      <view class="payment-title">修改密码</view>
+      <input class="password-input" password placeholder="请输入原密码" data-field="oldPassword" bindinput="onPasswordInput" />
+      <input class="password-input" password placeholder="请输入新密码" data-field="newPassword" bindinput="onPasswordInput" />
+      <input class="password-input" password placeholder="请再次输入新密码" data-field="confirmPassword" bindinput="onPasswordInput" />
+      <view class="payment-actions">
+        <button class="payment-cancel" bindtap="closePasswordModal">取消</button>
+        <button class="payment-confirm" bindtap="submitPassword">确定</button>
+      </view>
+    </view>
+  </view>
+</view>

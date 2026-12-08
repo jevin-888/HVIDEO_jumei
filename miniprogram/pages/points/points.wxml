@@ -1,0 +1,89 @@
+<!-- pages/points/points.wxml -->
+<view class="container">
+  <!-- 积分余额 -->
+  <view class="points-balance-card">
+    <view class="balance-info" bindtap="goToMyPoints">
+      <view class="balance-left">
+        <text class="balance-label">我的积分</text>
+        <text class="balance-value">{{points || 0}}</text>
+      </view>
+      <text class="arrow">></text>
+    </view>
+    <view class="balance-actions">
+      <view class="action-item" bindtap="signIn" wx:if="{{!hasSignedToday}}">
+        <text class="action-icon">📅</text>
+        <text class="action-text">签到</text>
+      </view>
+      <view class="action-item" bindtap="shareApp">
+        <text class="action-icon">📤</text>
+        <text class="action-text">分享</text>
+      </view>
+      <view class="action-item" bindtap="inviteFriend">
+        <text class="action-icon">👥</text>
+        <text class="action-text">邀请</text>
+      </view>
+      <view class="action-item" bindtap="goToRules">
+        <text class="action-icon">📜</text>
+        <text class="action-text">规则</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 商品分类 -->
+  <view class="categories-section">
+    <view class="section-header">
+      <text class="section-title">商品分类</text>
+      <view class="view-all" bindtap="goToAllCategories">
+        <text>全部</text>
+        <text class="arrow">></text>
+      </view>
+    </view>
+    <scroll-view class="categories-scroll" scroll-x show-scrollbar="{{false}}">
+      <view class="category-item {{currentCategoryId === item._id ? 'active' : ''}}"
+            wx:for="{{categories}}"
+            wx:key="_id"
+            bindtap="selectCategory"
+            data-id="{{item._id}}">
+        <text class="category-name">{{item.name}}</text>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 积分商品列表 -->
+  <view class="products-section">
+    <view class="section-header">
+      <text class="section-title">{{currentCategoryName || '全部商品'}}</text>
+    </view>
+
+    <view class="products-grid">
+      <view class="product-item"
+            wx:for="{{products}}"
+            wx:key="_id"
+            bindtap="goToDetail"
+            data-id="{{item._id}}">
+        <image class="product-image" src="{{item.image}}" mode="aspectFill"></image>
+        <view class="product-info">
+          <text class="product-name">{{item.name}}</text>
+          <view class="product-meta">
+            <text class="product-points">{{item.points}}积分</text>
+            <text class="product-stock">库存: {{item.stock}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 空状态 -->
+    <view class="empty" wx:if="{{products.length === 0 && !loading}}">
+      <text class="empty-icon">📦</text>
+      <text class="empty-text">暂无商品</text>
+    </view>
+
+    <!-- 加载中 -->
+    <view class="loading" wx:if="{{loading}}">
+      <text>加载中...</text>
+    </view>
+  </view>
+
+  <!-- 自定义底部导航 -->
+  <custom-tabbar></custom-tabbar>
+</view>

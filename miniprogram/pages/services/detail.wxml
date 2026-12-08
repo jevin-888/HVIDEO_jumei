@@ -1,0 +1,73 @@
+<!-- pages/services/detail.wxml -->
+<view class="container" wx:if="{{service}}">
+  <!-- 轮播容器随当前图片的原始比例调整高度 -->
+  <view class="top-section">
+    <swiper
+      class="images-swiper"
+      style="height: {{swiperHeight}}rpx;"
+      indicator-dots="{{serviceImages.length > 1}}"
+      autoplay="{{serviceImages.length > 1}}"
+      circular="{{serviceImages.length > 1}}"
+      interval="3000"
+      indicator-color="rgba(255,255,255,0.5)"
+      indicator-active-color="#fff"
+      current="{{currentImageIndex}}"
+      bindchange="onSwiperChange"
+    >
+      <swiper-item wx:for="{{serviceImages}}" wx:key="index">
+        <image
+          class="service-detail-image"
+          src="{{item}}"
+          mode="aspectFit"
+          bindtap="previewImage"
+          data-index="{{index}}"
+          data-src="{{item}}"
+          bindload="onImageLoad"
+          binderror="onImageError"
+        />
+      </swiper-item>
+    </swiper>
+  </view>
+
+  <!-- 服务选项 - 2026-02-24 修改：改为淘宝样式 -->
+  <view class="options-section" wx:if="{{serviceOptions.length > 1}}">
+    <view class="options-list">
+      <view
+        class="option-item {{selectedOption === index ? 'selected' : ''}}"
+        wx:for="{{serviceOptions}}"
+        wx:key="id"
+        bindtap="selectOption"
+        data-index="{{index}}"
+      >
+        <text class="option-name">{{item.name}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 价格信息 -->
+  <view class="price-section" wx:if="{{displayPrice || service.originalPrice}}">
+    <view class="price-row">
+      <text class="current-price" wx:if="{{displayPrice}}">定金 ¥{{displayPrice}}</text>
+      <text class="price-unit" wx:if="{{displayPrice}}">元</text>
+      <text class="original-price" wx:if="{{service.originalPrice}}">原价 ¥{{service.originalPrice}}</text>
+    </view>
+  </view>
+
+  <view class="description-section" wx:if="{{service.description}}">
+    <view class="section-title">服务说明</view>
+    <text class="description-text">{{service.description}}</text>
+  </view>
+
+  <!-- 底部操作栏 -->
+  <view class="bottom-bar">
+    <view class="bottom-right">
+      <button class="book-btn" bindtap="goToBooking">立即预约</button>
+    </view>
+  </view>
+</view>
+
+<!-- 空状态 -->
+<view class="empty-state" wx:if="{{!service}}">
+  <text class="empty-icon">📋</text>
+  <text class="empty-text">加载中...</text>
+</view>

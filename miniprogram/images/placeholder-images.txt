@@ -1,0 +1,44 @@
+# 占位图片说明
+
+以下是需要准备的图片资源列表,请根据实际需求替换为真实图片:
+
+## TabBar 图标 (建议尺寸: 81x81px)
+- images/tabbar/home.png - 首页图标(未选中)
+- images/tabbar/home-active.png - 首页图标(选中)
+- images/tabbar/service.png - 维保服务图标(未选中)
+- images/tabbar/service-active.png - 维保服务图标(选中)
+- images/tabbar/points.png - 积分商城图标(未选中)
+- images/tabbar/points-active.png - 积分商城图标(选中)
+- images/tabbar/user.png - 我的图标(未选中)
+- images/tabbar/user-active.png - 我的图标(选中)
+
+## 通用图标
+- images/logo.png - 商场Logo (建议尺寸: 200x200px)
+- images/default-avatar.png - 默认头像 (建议尺寸: 160x160px)
+- images/icons/wechat.png - 微信图标
+- images/icons/service.png - 服务图标
+- images/icons/points.png - 积分图标
+- images/icons/my-points.png - 我的积分图标
+- images/icons/contact.png - 联系客服图标
+
+## 服务分类图标 (建议尺寸: 80x80px)
+- images/service/comprehensive.png - 综合维修
+- images/service/cleaning.png - 家政保洁
+- images/service/decoration.png - 装修服务
+- images/service/appliance.png - 家电洗修
+- images/service/other.png - 其他便民服务
+
+## 轮播图 (建议尺寸: 750x320px)
+- images/banner1.jpg
+- images/banner2.jpg
+- images/banner3.jpg
+
+## 活动图片 (建议尺寸: 200x140px)
+- images/activity1.jpg
+- images/activity2.jpg
+
+## 注意事项
+1. 图片格式建议使用 PNG 或 JPG
+2. 图标建议使用 PNG 格式以支持透明背景
+3. 所有图片需要进行压缩优化
+4. 可以使用在线工具生成占位图片

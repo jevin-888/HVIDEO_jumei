@@ -1,0 +1,53 @@
+<view class="contact-page">
+
+  
+  <view class="content">
+    <view class="contact-methods">
+<view class="method-item" bindtap="contactWechat">
+  <text class="icon icon-wechat icon-md icon-primary"></text>
+  <text class="name">微信客服</text>
+  <text class="desc">在线咨询</text>
+  <text class="icon icon-arrow-right icon-md icon-secondary"></text>
+</view>
+
+<view class="method-item" bindtap="makePhoneCall">
+  <text class="icon icon-phone icon-md icon-primary"></text>
+  <text class="name">电话客服</text>
+  <text class="desc">{{servicePhone}}</text>
+  <text class="icon icon-arrow-right icon-md icon-secondary"></text>
+</view>
+
+<view class="method-item" bindtap="goToFeedback">
+  <text class="icon icon-contact icon-md icon-primary"></text>
+  <text class="name">意见反馈</text>
+  <text class="desc">提交您的问题</text>
+  <text class="icon icon-arrow-right icon-md icon-secondary"></text>
+</view>
+    </view>
+    
+    <view class="service-time">
+      <view class="time-item">
+        <text class="label">服务时间</text>
+        <text class="value">周一至周日 9:00-21:00</text>
+      </view>
+      <view class="time-item">
+        <text class="label">节假日</text>
+        <text class="value">正常服务,部分调整请关注公告</text>
+      </view>
+    </view>
+    
+    <view class="faq-section">
+      <text class="section-title">常见问题</text>
+      
+      <view class="faq-item" wx:for="{{faqList}}" wx:key="id">
+        <view class="question" bindtap="toggleFaq" data-index="{{index}}">
+          <text class="q-text">{{item.question}}</text>
+          <text class="icon icon-arrow-down icon-sm {{item.expanded ? 'expanded' : ''}}"></text>
+        </view>
+        <view class="answer {{item.expanded ? 'show' : ''}}">
+          <text class="a-text">{{item.answer}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

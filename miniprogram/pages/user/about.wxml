@@ -1,0 +1,45 @@
+<view class="about-page">
+
+  
+  <scroll-view scroll-y class="content">
+    <view class="logo-section">
+      <text class="icon icon-info icon-xxl icon-primary"></text>
+      <text class="app-name">{{platformName}}</text>
+      <text class="version">版本 {{version}}</text>
+    </view>
+    
+    <view class="info-card">
+      <view class="info-item">
+        <text class="label">公司名称</text>
+        <text class="value">{{companyName}}</text>
+      </view>
+      <view class="info-item">
+        <text class="label">成立时间</text>
+        <text class="value">{{establishTime}}</text>
+      </view>
+      <view class="info-item">
+        <text class="label">客服电话</text>
+        <text class="value contact" bindtap="makePhoneCall">{{servicePhone}}</text>
+      </view>
+    </view>
+    
+    <view class="description-card">
+      <text class="card-title">平台介绍</text>
+      <text class="description">{{description}}</text>
+    </view>
+    
+    <view class="description-card">
+      <text class="card-title">业务范围</text>
+      <text class="description">{{businessScope}}</text>
+    </view>
+    
+    <view class="description-card">
+      <text class="card-title">企业文化</text>
+      <text class="description">{{culture}}</text>
+    </view>
+    
+    <view class="footer">
+      <text class="copyright">{{copyright}}</text>
+    </view>
+  </scroll-view>
+</view>

@@ -1,0 +1,58 @@
+<!-- pages/products/signup.wxml -->
+<view class="page-wrap">
+  <!-- 主内容区 -->
+  <scroll-view class="main-content" scroll-y>
+    <!-- 加载失败时仅提示，不展示假数据 -->
+    <view class="product-load-fail" wx:if="{{product === null}}">
+      <text class="fail-text">加载失败，请返回重试</text>
+    </view>
+    <!-- 商品信息（仅云端数据） -->
+    <view class="product-info" wx:elif="{{product}}">
+      <image class="product-image" src="{{product.image}}" mode="aspectFill" binderror="onImageError"></image>
+      <view class="product-details">
+        <text class="product-name">{{product.name}}</text>
+        <view class="price-row">
+          <text class="product-price">特价：{{product.price}}</text>
+          <!-- 报名人数状态 -->
+          <view class="signup-status" wx:if="{{product.max > 0 || product.current > 0}}">
+            <text class="progress-val">{{product.current}}</text>
+            <text class="progress-total" wx:if="{{!product.isUnlimited}}">/{{product.max}}人已报名</text>
+            <text class="progress-unlimited" wx:else>人已报名</text>
+          </view>
+        </view>
+        <text class="product-desc">{{product.description}}</text>
+      </view>
+    </view>
+
+    <!-- 报名表单 -->
+    <view class="signup-form">
+      <view class="form-title">填写报名信息</view>
+      
+      <view class="form-item">
+        <text class="form-label">姓名</text>
+        <input class="form-input" placeholder="请输入您的姓名" bindinput="onNameInput" value="{{formData.name}}" />
+      </view>
+
+      <view class="form-item">
+        <text class="form-label">电话</text>
+        <input class="form-input" type="number" placeholder="请输入您的电话" bindinput="onPhoneInput" value="{{formData.phone}}" />
+      </view>
+
+      <view class="form-tips">
+        <text class="tips-text">提示：此商品不支持线上购买，提交报名后我们会尽快与您联系。</text>
+      </view>
+    </view>
+    
+    <!-- 底部占位，防止内容被底部栏遮挡 -->
+    <view style="height: 120rpx;"></view>
+  </scroll-view>
+
+  <!-- 底部固定操作栏 -->
+  <view class="bottom-bar">
+    <button class="bottom-btn {{product.isFull ? 'disabled' : 'buy-btn'}}" 
+            bindtap="{{product.isFull ? '' : 'submitSignup'}}"
+            disabled="{{product.isFull}}">
+      {{product.isFull ? '报名已满' : '立即预约'}}
+    </button>
+  </view>
+</view>

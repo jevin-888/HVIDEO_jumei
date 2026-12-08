@@ -1,0 +1,33 @@
+<!--pages/services/category.wxml-->
+<view class="category-container">
+  <!-- 加载状态 -->
+  <view wx:if="{{loading}}" class="loading-wrapper">
+    <view class="loading-text">加载中...</view>
+  </view>
+
+  <!-- 服务分类列表 -->
+  <view wx:else class="category-list">
+    <view
+      wx:for="{{categories}}"
+      wx:key="id"
+      class="category-item"
+      bindtap="selectCategory"
+      data-id="{{item.id}}"
+    >
+      <view class="category-icon">
+        <image wx:if="{{item.iconUrl}}" class="icon-img" src="{{item.iconUrl}}" mode="aspectFit" />
+        <text wx:else class="icon-emoji">{{item.emoji || '🛠️'}}</text>
+      </view>
+      <view class="category-info">
+        <text class="category-name">{{item.name}}</text>
+        <text class="category-desc">{{item.desc || '点击查看服务详情'}}</text>
+      </view>
+      <view class="category-arrow">›</view>
+    </view>
+
+    <!-- 空状态 -->
+    <view wx:if="{{categories.length === 0}}" class="empty-wrapper">
+      <text class="empty-text">暂无服务分类</text>
+    </view>
+  </view>
+</view>

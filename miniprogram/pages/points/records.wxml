@@ -1,0 +1,107 @@
+<!-- pages/points/records.wxml -->
+<view class="container">
+  <!-- 状态筛选 -->
+  <view class="status-tabs">
+    <view class="tab-item {{currentStatus === '' ? 'active' : ''}}" bindtap="switchStatus" data-status="">全部</view>
+    <view class="tab-item {{currentStatus === 0 ? 'active' : ''}}" bindtap="switchStatus" data-status="0">未核销</view>
+    <view class="tab-item {{currentStatus === 1 ? 'active' : ''}}" bindtap="switchStatus" data-status="1">已核销</view>
+  </view>
+
+  <!-- 兑换记录列表 -->
+  <view class="records-list">
+    <view class="record-item" wx:for="{{records}}" wx:key="_id">
+      <view class="record-header">
+        <text class="record-name">{{item.productName}}</text>
+        <text class="record-status status-{{item.status}}">{{item.statusText}}</text>
+      </view>
+
+      <view class="record-body">
+        <image class="record-image" src="{{item.productImage}}" mode="aspectFill"></image>
+        <view class="record-info">
+          <view class="info-row">
+            <text class="info-label">所需积分:</text>
+            <text class="info-value points">{{item.points}}积分</text>
+          </view>
+          <view class="info-row">
+            <text class="info-label">兑换人:</text>
+            <text class="info-value">{{item.name}}</text>
+          </view>
+          <view class="info-row">
+            <text class="info-label">手机号:</text>
+            <text class="info-value">{{item.phone}}</text>
+          </view>
+          <view class="info-row">
+            <text class="info-label">兑换时间:</text>
+            <text class="info-value">{{item.createTimeText}}</text>
+          </view>
+
+        </view>
+      </view>
+
+      <view class="record-footer" wx:if="{{item.status === 0}}">
+        <button class="qr-btn" bindtap="showQRCode" data-id="{{item._id}}">查看核销码</button>
+      </view>
+      
+      <view class="record-footer" wx:if="{{item.status === 1}}">
+        <text class="no-qr-tip">已核销，无核销码</text>
+      </view>
+
+      <view class="record-footer" wx:if="{{item.status !== 0 && item.status !== 1}}">
+        <text class="no-qr-tip">当前状态无核销码</text>
+      </view>
+    </view>
+
+    <!-- 空状态 -->
+    <view class="empty" wx:if="{{records.length === 0 && !loading}}">
+      <text class="icon icon-record icon-xxl icon-tertiary"></text>
+      <text class="empty-text">{{loadError ? '兑换记录加载失败，请下拉刷新重试' : '暂无兑换记录'}}</text>
+    </view>
+
+    <!-- 加载中 -->
+    <view class="loading" wx:if="{{loading}}">
+      <text>加载中...</text>
+    </view>
+  </view>
+</view>
+
+<!-- 核销码弹窗 -->
+<view class="qr-modal" wx:if="{{showQR}}" catchtap="hideQRCode">
+  <view class="qr-content" catchtap="stopPropagation">
+    <view class="qr-header">
+      <text class="qr-title">核销码</text>
+      <text class="qr-close" bindtap="hideQRCode">×</text>
+    </view>
+    
+    <view class="qr-info" wx:if="{{currentRecord && currentRecord.status === 0}}">
+      <text class="qr-product-name">{{currentRecord.productName}}</text>
+      <view class="qr-code-display">
+        <text class="qr-code-label">核销码</text>
+        <text class="qr-code-value">{{verifyCode || currentRecord.verifyCode || 'EXCHANGE_' + currentRecord._id}}</text>
+      </view>
+      <button class="copy-code-btn" bindtap="copyVerifyCode" wx:if="{{verifyCode}}">
+        <text class="icon icon-copy icon-sm icon-primary"></text>
+        <text class="btn-text">复制核销码</text>
+      </button>
+    </view>
+    
+    <!-- 二维码图片（如果有） -->
+    <view class="qr-image-wrapper" wx:if="{{currentRecord && currentRecord.status === 0}}">
+      <!-- 二维码canvas - 使用新版Canvas 2D API -->
+      <canvas type="2d" id="qrCanvas" class="qr-canvas"></canvas>
+      <text class="qr-tip">请工作人员扫描核销</text>
+      <button class="qr-save-btn" bindtap="saveQRCode">
+        <text class="icon icon-save icon-sm icon-primary"></text>
+        <text class="btn-text">保存二维码</text>
+      </button>
+    </view>
+    
+    <!-- 备用显示：始终显示核销码 -->
+    <view class="qr-fallback" wx:if="{{currentRecord && currentRecord.status === 0}}">
+      <view class="fallback-code-box">
+        <text class="fallback-label">请出示此核销码</text>
+        <text class="fallback-value">{{verifyCode || currentRecord.verifyCode}}</text>
+      </view>
+      <text class="fallback-tip">工作人员输入核销码即可完成核销</text>
+    </view>
+  </view>
+</view>

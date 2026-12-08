@@ -1,0 +1,56 @@
+<!-- pages/user/give-points.wxml -->
+<view class="container">
+  <view class="header">
+    <text class="title">积分管理</text>
+    <text class="desc">为用户赠送积分(凭消费小票)</text>
+  </view>
+
+  <view class="form-section">
+    <view class="section-title">赠送信息</view>
+
+    <!-- 手机号 -->
+    <view class="form-item">
+      <text class="form-label">用户手机号</text>
+      <input class="form-input" type="number" placeholder="请输入用户手机号" value="{{formData.phone}}" maxlength="11" bindinput="onPhoneInput"></input>
+    </view>
+
+    <!-- 积分数量 -->
+    <view class="form-item">
+      <text class="form-label">赠送积分</text>
+      <input class="form-input" type="digit" placeholder="请输入赠送积分数量" value="{{formData.points}}" bindinput="onPointsInput"></input>
+    </view>
+
+    <!-- 小票上传 -->
+    <view class="form-item">
+      <text class="form-label">消费小票</text>
+      <view class="upload-section">
+        <view class="image-list" wx:if="{{receiptImages.length > 0}}">
+          <view class="image-item" wx:for="{{receiptImages}}" wx:key="index">
+            <image class="image-thumb" src="{{item}}" mode="aspectFill" bindtap="previewImage" data-index="{{index}}"></image>
+            <view class="image-delete" bindtap="deleteImage" data-index="{{index}}">×</view>
+          </view>
+        </view>
+        <view class="upload-btn" bindtap="chooseReceipt" wx:if="{{receiptImages.length < 1}}">
+          <text class="upload-icon">+</text>
+          <text class="upload-text">上传小票</text>
+        </view>
+      </view>
+      <text class="form-tip">请上传消费小票照片</text>
+    </view>
+
+    <!-- 提示信息 -->
+    <view class="tips-section">
+      <text class="tips-title">温馨提示:</text>
+      <text class="tips-item">1. 每消费1元赠送1积分</text>
+      <text class="tips-item">2. 请确保上传的小票清晰可见</text>
+      <text class="tips-item">3. 积分赠送后将记录到用户的积分明细中</text>
+    </view>
+  </view>
+
+  <!-- 提交按钮 -->
+  <view class="submit-section">
+    <button class="submit-btn" bindtap="submitGive" disabled="{{submitting}}">
+      {{submitting ? '赠送中...' : '确认赠送'}}
+    </button>
+  </view>
+</view>

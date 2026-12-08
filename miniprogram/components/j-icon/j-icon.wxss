@@ -1,0 +1,96 @@
+.j-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  vertical-align: middle;
+}
+
+.j-icon__inner {
+  width: 1em;
+  height: 1em;
+  position: relative;
+}
+
+.j-icon__svg {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.j-icon__svg svg {
+  width: 100%;
+  height: 100%;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* 尺寸变体 */
+.j-icon--small .j-icon__inner {
+  font-size: 32rpx;
+}
+
+.j-icon--medium .j-icon__inner {
+  font-size: 40rpx;
+}
+
+.j-icon--large .j-icon__inner {
+  font-size: 48rpx;
+}
+
+/* 颜色变体 */
+.j-icon--primary {
+  color: var(--brand-primary, #667eea);
+}
+
+.j-icon--secondary {
+  color: var(--brand-secondary, #764ba2);
+}
+
+.j-icon--accent {
+  color: var(--brand-accent, #ff6b35);
+}
+
+.j-icon--success {
+  color: var(--success, #52c41a);
+}
+
+.j-icon--warning {
+  color: var(--warning, #faad14);
+}
+
+.j-icon--error {
+  color: var(--error, #ff4d4f);
+}
+
+.j-icon--info {
+  color: var(--info, #1890ff);
+}
+
+/* 动画效果 */
+.j-icon--spin .j-icon__svg svg {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.j-icon--pulse .j-icon__svg svg {
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}

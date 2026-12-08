@@ -1,0 +1,86 @@
+<!-- pages/user/special-signups.wxml -->
+<view class="container">
+  <!-- 顶部 Tab -->
+  <view class="tabs">
+    <view 
+      wx:for="{{tabs}}" 
+      wx:key="id" 
+      class="tab-item {{activeTab === item.id ? 'active' : ''}}" 
+      bindtap="switchTab" 
+      data-id="{{item.id}}"
+    >
+      {{item.name}}
+    </view>
+  </view>
+
+  <!-- 报名记录列表 -->
+  <view class="signups-list">
+    <view class="signup-item" wx:for="{{signups}}" wx:key="_id">
+      <view class="signup-header">
+        <view class="title-with-tag">
+          <text class="signup-type-tag type-{{item.type}}">{{item.type === 'activity' ? '特惠活动' : '特价产品'}}</text>
+          <text class="signup-name">{{item.productName || item.title}}</text>
+        </view>
+        <text class="signup-status status-{{item.status}}">{{item.statusText}}</text>
+      </view>
+
+      <view class="signup-body">
+        <view class="info-row">
+          <text class="info-label">报名人:</text>
+          <text class="info-value">{{item.name}}</text>
+        </view>
+        <view class="info-row">
+          <text class="info-label">联系电话:</text>
+          <text class="info-value">{{item.phone}}</text>
+        </view>
+        <view class="info-row">
+          <text class="info-label">报名时间:</text>
+          <text class="info-value">{{item.createTimeText}}</text>
+        </view>
+      </view>
+
+      <view class="signup-footer" wx:if="{{item.status == 1}}">
+        <button class="verify-code-btn" bindtap="showVerifyCode" data-item="{{item}}">
+          <text class="btn-icon">💡</text> 查看核销码
+        </button>
+      </view>
+      <view class="signup-footer" wx:if="{{item.status == 3}}">
+        <text class="verified-text">已核销，无需出示核销码</text>
+      </view>
+      <view class="signup-footer" wx:if="{{item.status == 2}}">
+        <text class="verified-text">已取消，无核销码</text>
+      </view>
+    </view>
+
+    <!-- 核销码弹窗 -->
+    <view class="modal" wx:if="{{showQrModal}}" bindtap="hideQrModal">
+      <view class="modal-content" catchtap="preventClose">
+        <view class="modal-header">
+          <text class="modal-title">出示核销码</text>
+          <text class="close-btn" bindtap="hideQrModal">×</text>
+        </view>
+        <view class="modal-body">
+          <view class="qr-container">
+            <canvas type="2d" id="signupQrCanvas" canvas-id="signupQrCanvas" class="qr-canvas"></canvas>
+            <text class="qr-tip">请出示给工作人员核销</text>
+          </view>
+          <view class="signup-info-mini">
+            <text class="mini-title">{{currentSignup.productName}}</text>
+            <text class="mini-desc">报名人: {{currentSignup.name}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 空状态 -->
+    <view class="empty" wx:if="{{signups.length === 0 && !loading}}">
+      <text class="icon icon-info icon-xxl icon-tertiary"></text>
+      <text class="empty-text">暂无报名记录</text>
+    </view>
+
+    <!-- 加载中 -->
+    <view class="loading" wx:if="{{loading}}">
+      <text>加载中...</text>
+    </view>
+  </view>
+</view>

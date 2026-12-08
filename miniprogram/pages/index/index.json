@@ -1,0 +1,8 @@
+{
+  "navigationBarTitleText": "居美建材家居广场",
+  "enablePullDownRefresh": true,
+  "backgroundTextStyle": "dark",
+  "usingComponents": {
+    "custom-tabbar": "/components/custom-tabbar/custom-tabbar"
+  }
+}

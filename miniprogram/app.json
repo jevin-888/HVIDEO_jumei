@@ -1,0 +1,76 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/services/services",
+    "pages/points/points",
+    "pages/user/user",
+    "pages/login/login",
+    "pages/services/category",
+    "pages/services/detail",
+    "pages/services/booking",
+    "pages/services/orders",
+    "pages/services/order-detail",
+    "pages/services/order-review",
+    "pages/repairman/login",
+    "pages/repairman/orders",
+    "pages/points/detail",
+    "pages/points/exchange",
+    "pages/points/rules",
+    "pages/points/records",
+    "pages/user/info",
+    "pages/user/points-balance",
+    "pages/user/point-records",
+    "pages/user/service-orders",
+    "pages/user/special-signups",
+    "pages/user/verify",
+    "pages/user/give-points",
+    "pages/user/agreement",
+    "pages/user/about",
+    "pages/user/contact",
+    "pages/user/invite",
+    "pages/user/privacy",
+    "pages/merchants/list",
+    "pages/merchants/detail",
+    "pages/activities/list",
+    "pages/activities/detail",
+    "pages/products/signup",
+    "pages/products/list"
+  ],
+  "tabBar": {
+    "custom": true,
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页"
+      },
+      {
+        "pagePath": "pages/merchants/list",
+        "text": "商场"
+      },
+      {
+        "pagePath": "pages/points/points",
+        "text": "会员"
+      },
+      {
+        "pagePath": "pages/user/user",
+        "text": "我的"
+      }
+    ]
+  },
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#ff6b35",
+    "navigationBarTitleText": "居美建材家居广场",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#f5f5f5"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents",
+  "requiredPrivateInfos": [
+    "chooseLocation"
+  ],
+  "usingComponents": {
+    "custom-tabbar": "/components/custom-tabbar/custom-tabbar"
+  }
+}

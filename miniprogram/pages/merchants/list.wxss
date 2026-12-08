@@ -1,0 +1,256 @@
+/* pages/merchants/list.wxss */
+.merchants-page {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: calc(120rpx + env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  background: #f5f7fa;
+  overflow: hidden;
+}
+
+/* 搜索框 */
+.search-section {
+  padding: 20rpx 30rpx;
+  background: #fff;
+  flex-shrink: 0;
+}
+
+.search-box {
+  display: flex;
+  align-items: center;
+  height: 70rpx;
+  background: #f5f5f5;
+  border-radius: 35rpx;
+  padding: 0 30rpx;
+}
+
+.search-icon {
+  font-size: 32rpx;
+  color: #999;
+  margin-right: 10rpx;
+}
+
+.search-input {
+  flex: 1;
+  font-size: 28rpx;
+  color: #333;
+}
+
+/* 分类标签 */
+.category-tabs {
+  background: #fff;
+  border-bottom: 1rpx solid #e5e5e5;
+  flex-shrink: 0;
+}
+
+.tabs-scroll {
+  white-space: nowrap;
+  padding: 0 20rpx;
+}
+
+.tab-item {
+  display: inline-block;
+  padding: 24rpx 20rpx;
+  margin: 0 10rpx;
+  font-size: 28rpx;
+  color: #666;
+  position: relative;
+  transition: all 0.3s;
+}
+
+.tab-item.active {
+  color: #333;
+  font-weight: 600;
+}
+
+.tab-item.active::after {
+  content: '';
+  position: absolute;
+  bottom: calc(120rpx + env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  width: 40rpx;
+  height: 4rpx;
+  background: #667eea;
+  border-radius: 2rpx;
+}
+
+/* 主内容区 */
+.main-content {
+  flex: 1;
+  height: 0;
+  min-height: 0;
+  display: flex;
+  overflow: hidden;
+}
+
+/* 左侧楼层导航 */
+.floor-nav {
+  width: 100rpx;
+  background: #fff;
+  border-right: 1rpx solid #e5e5e5;
+  flex-shrink: 0;
+  height: 100%;
+}
+
+.floor-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100rpx;
+  font-size: 26rpx;
+  color: #666;
+  border-bottom: 1rpx solid #f5f5f5;
+  transition: all 0.3s;
+  position: relative;
+}
+
+.floor-item.active {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: #fff;
+  font-weight: 600;
+  font-size: 28rpx;
+}
+
+.floor-item.active::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 6rpx;
+  height: 40rpx;
+  background: #fff;
+  border-radius: 0 3rpx 3rpx 0;
+}
+
+/* 右侧商家列表 */
+.merchants-list {
+  flex: 1;
+  box-sizing: border-box;
+  height: 100%;
+  padding: 20rpx;
+  background: #f5f7fa;
+}
+
+.merchant-card {
+  display: flex;
+  background: #fff;
+  border-radius: 12rpx;
+  margin-bottom: 20rpx;
+  overflow: hidden;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.06);
+  transition: all 0.3s;
+}
+
+.merchant-card:active {
+  transform: scale(0.98);
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.12);
+}
+
+.merchant-image {
+  width: 200rpx;
+  height: 200rpx;
+  flex-shrink: 0;
+  background: #f5f5f5;
+  border-radius: 12rpx;
+  margin: 20rpx;
+}
+
+.merchant-info {
+  flex: 1;
+  min-width: 0;
+  padding: 20rpx 20rpx 20rpx 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.merchant-name {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 12rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.merchant-phone {
+  display: flex;
+  align-items: center;
+  margin-bottom: 12rpx;
+  padding: 8rpx 16rpx;
+  background: #f0f7ff;
+  border-radius: 8rpx;
+  align-self: flex-start;
+}
+
+.phone-icon {
+  font-size: 24rpx;
+  margin-right: 8rpx;
+}
+
+.phone-text {
+  font-size: 24rpx;
+  color: #1989fa;
+}
+
+.merchant-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+  margin-bottom: 12rpx;
+}
+
+.tag {
+  display: inline-block;
+  padding: 4rpx 12rpx;
+  background: #f5f5f5;
+  color: #666;
+  font-size: 22rpx;
+  border-radius: 4rpx;
+}
+
+.merchant-badge {
+  font-size: 22rpx;
+  color: #999;
+  line-height: 1.5;
+}
+
+/* 空状态 */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 120rpx 0;
+}
+
+.empty-icon {
+  font-size: 120rpx;
+  margin-bottom: 20rpx;
+}
+
+.empty-text {
+  font-size: 28rpx;
+  color: #999;
+}
+
+/* 加载状态 */
+.loading-state {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 80rpx 0;
+  font-size: 28rpx;
+  color: #999;
+}
+
+.merchants-bottom-spacer {
+  height: 24rpx;
+  flex-shrink: 0;
+}

@@ -1,0 +1,23 @@
+<!-- components/oss-upload/oss-upload.wxml -->
+<view class="oss-upload">
+  <view class="file-list">
+    <view class="file-item" wx:for="{{fileList}}" wx:key="index">
+      <image class="file-image" src="{{item.url}}" mode="aspectFill" bindtap="previewImage" data-index="{{index}}"></image>
+      <view class="file-delete" bindtap="deleteImage" data-index="{{index}}" wx:if="{{!uploading}}">
+        <text class="delete-icon">×</text>
+      </view>
+    </view>
+
+    <view class="upload-btn" bindtap="chooseImage" wx:if="{{fileList.length < maxCount && !uploading}}">
+      <text class="upload-icon">+</text>
+      <text class="upload-text">上传图片</text>
+    </view>
+
+    <view class="upload-btn uploading" wx:if="{{uploading}}">
+      <text class="upload-icon">...</text>
+      <text class="upload-text">上传中</text>
+    </view>
+  </view>
+
+  <view class="upload-tip">最多上传{{maxCount}}张图片</view>
+</view>

@@ -1,0 +1,37 @@
+<!-- pages/services/order-review.wxml -->
+<view class="container">
+  <view class="order-card" wx:if="{{order}}">
+    <view class="order-title">{{order.serviceName || '服务订单'}}</view>
+    <view class="order-no">订单号：{{order.orderNo}}</view>
+  </view>
+
+  <view class="review-card">
+    <view class="section-title">服务评分</view>
+    <view class="stars">
+      <text
+        class="star {{item <= rating ? 'active' : ''}}"
+        wx:for="{{stars}}"
+        wx:key="item"
+        data-rating="{{item}}"
+        bindtap="selectRating"
+      >★</text>
+    </view>
+    <view class="rating-text">{{rating}} 星</view>
+  </view>
+
+  <view class="review-card">
+    <view class="section-title">评价内容</view>
+    <textarea
+      class="review-input"
+      value="{{review}}"
+      maxlength="300"
+      placeholder="请描述本次服务体验"
+      bindinput="onReviewInput"
+    />
+    <view class="word-count">{{review.length}}/300</view>
+  </view>
+
+  <view class="bottom-bar">
+    <button class="submit-btn" loading="{{submitting}}" disabled="{{submitting}}" bindtap="submitReview">提交评价</button>
+  </view>
+</view>

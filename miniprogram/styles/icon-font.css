@@ -1,0 +1,169 @@
+/* 本地CSS图标库 */
+/* 使用Unicode符号和CSS绘制的图标，无需外部文件 */
+
+.icon {
+  display: inline-block;
+  vertical-align: middle;
+  font-style: normal;
+}
+
+/* 基础图标样式 */
+.icon-sm {
+  font-size: 32rpx;
+}
+
+.icon-md {
+  font-size: 40rpx;
+}
+
+.icon-lg {
+  font-size: 48rpx;
+}
+
+/* 主要按钮图标 - 使用Emoji和Unicode */
+.icon-home::before { content: "🏠"; }
+.icon-service::before { content: "🔧"; }
+.icon-points::before { content: "⭐"; }
+.icon-user::before { content: "👤"; }
+
+/* 功能按钮图标 */
+.icon-scan::before { content: "📷"; }
+.icon-verify::before { content: "✅"; }
+.icon-share::before { content: "📤"; }
+.icon-invite::before { content: "🎯"; }
+.icon-give::before { content: "🎁"; }
+.icon-signup::before { content: "📝"; }
+.icon-record::before { content: "📋"; }
+.icon-rules::before { content: "📖"; }
+.icon-balance::before { content: "💰"; }
+.icon-detail::before { content: "🔍"; }
+.icon-exchange::before { content: "🔄"; }
+.icon-arrow-right::before { content: "➡️"; }
+.icon-arrow-down::before { content: "⬇️"; }
+.icon-close::before { content: "❌"; }
+.icon-success::before { content: "✅"; }
+.icon-error::before { content: "❌"; }
+.icon-warning::before { content: "⚠️"; }
+
+/* 联系客服图标 */
+.icon-wechat::before { content: "💬"; }
+.icon-phone::before { content: "📞"; }
+.icon-contact::before { content: "📱"; }
+
+/* 导航图标 */
+.icon-location::before { content: "📍"; }
+.icon-calendar::before { content: "📅"; }
+.icon-back::before { content: "↩️"; }
+.icon-home-nav::before { content: "🏠"; }
+
+/* 操作图标 */
+.icon-edit::before { content: "✏️"; }
+.icon-delete::before { content: "🗑️"; }
+.icon-add::before { content: "➕"; }
+.icon-minus::before { content: "➖"; }
+.icon-search::before { content: "🔍"; }
+.icon-refresh::before { content: "🔄"; }
+.icon-settings::before { content: "⚙️"; }
+
+/* 状态图标 */
+.icon-info::before { content: "ℹ️"; }
+.icon-help::before { content: "❓"; }
+.icon-about::before { content: "ℹ️"; }
+.icon-privacy::before { content: "🔒"; }
+.icon-agreement::before { content: "📜"; }
+
+/* 纯CSS绘制的箭头图标 */
+.icon-arrow-right-css {
+  width: 0;
+  height: 0;
+  border-left: 12rpx solid currentColor;
+  border-top: 8rpx solid transparent;
+  border-bottom: 8rpx solid transparent;
+  display: inline-block;
+  vertical-align: middle;
+}
+
+.icon-arrow-down-css {
+  width: 0;
+  height: 0;
+  border-top: 12rpx solid currentColor;
+  border-left: 8rpx solid transparent;
+  border-right: 8rpx solid transparent;
+  display: inline-block;
+  vertical-align: middle;
+}
+
+/* 纯CSS绘制的其他图标 */
+.icon-plus-css {
+  width: 32rpx;
+  height: 32rpx;
+  position: relative;
+  display: inline-block;
+  vertical-align: middle;
+}
+
+.icon-plus-css::before,
+.icon-plus-css::after {
+  content: '';
+  position: absolute;
+  background: currentColor;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.icon-plus-css::before {
+  width: 32rpx;
+  height: 4rpx;
+}
+
+.icon-plus-css::after {
+  width: 4rpx;
+  height: 32rpx;
+}
+
+.icon-minus-css {
+  width: 32rpx;
+  height: 32rpx;
+  position: relative;
+  display: inline-block;
+  vertical-align: middle;
+}
+
+.icon-minus-css::before {
+  content: '';
+  position: absolute;
+  background: currentColor;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 32rpx;
+  height: 4rpx;
+}
+
+/* 图标颜色变体 */
+.icon-primary { color: #ff6b35; }
+.icon-secondary { color: #667eea; }
+.icon-success { color: #52c41a; }
+.icon-warning { color: #faad14; }
+.icon-error { color: #ff4d4f; }
+.icon-info { color: #1890ff; }
+
+/* 图标动画 */
+.icon-spin {
+  animation: iconSpin 1s linear infinite;
+}
+
+@keyframes iconSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.icon-pulse {
+  animation: iconPulse 2s ease-in-out infinite;
+}
+
+@keyframes iconPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}

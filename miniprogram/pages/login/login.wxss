@@ -1,0 +1,266 @@
+/* pages/login/login.wxss */
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+  padding: 100rpx 40rpx 0;
+  background: linear-gradient(135deg, #ff6b35 0%, #ff8c61 100%);
+  box-sizing: border-box;
+}
+
+.back-btn {
+  position: fixed;
+  top: 88rpx;
+  left: 30rpx;
+  width: 72rpx;
+  height: 72rpx;
+  background: rgba(255, 255, 255, 0.25);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+}
+
+.back-arrow {
+  color: #fff;
+  font-size: 56rpx;
+  line-height: 1;
+  margin-top: -4rpx;
+  margin-left: -4rpx;
+}
+
+.logo-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 100rpx;
+}
+
+.logo {
+  width: 160rpx;
+  height: 160rpx;
+  border-radius: 32rpx;
+  background: #fff;
+  margin-bottom: 30rpx;
+}
+
+.app-name {
+  font-size: 40rpx;
+  font-weight: bold;
+  color: #fff;
+  margin-bottom: 16rpx;
+}
+
+.app-desc {
+  font-size: 26rpx;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.login-section {
+  width: 100%;
+  background: #fff;
+  border-radius: 24rpx;
+  padding: 60rpx 40rpx;
+  margin-bottom: 40rpx;
+  box-sizing: border-box;
+}
+
+.login-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 88rpx;
+  background: linear-gradient(135deg, #ff6b35 0%, #ff8c61 100%);
+  border-radius: 44rpx;
+  border: none;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.login-btn::after {
+  border: none;
+}
+
+.login-btn .btn-text {
+  margin: 0;
+  font-size: 32rpx;
+  color: #fff;
+  font-weight: 500;
+  text-align: center;
+}
+
+.phone-section {
+  display: flex;
+  flex-direction: column;
+}
+
+.phone-input-box {
+  margin-bottom: 30rpx;
+}
+
+.input-label {
+  display: block;
+  font-size: 28rpx;
+  color: #333;
+  margin-bottom: 16rpx;
+}
+
+.phone-input {
+  width: 100%;
+  height: 88rpx;
+  padding: 0 30rpx;
+  background: #f5f5f5;
+  border-radius: 8rpx;
+  font-size: 28rpx;
+  color: #333;
+  box-sizing: border-box;
+}
+
+.phone-input::placeholder {
+  color: #999;
+}
+
+.success-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20rpx 0;
+}
+
+.avatar {
+  width: 160rpx;
+  height: 160rpx;
+  border-radius: 50%;
+  background: #f5f5f5;
+  margin-bottom: 20rpx;
+}
+
+.nick-name {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 12rpx;
+}
+
+.welcome-text {
+  font-size: 26rpx;
+  color: #999;
+  margin-bottom: 40rpx;
+}
+
+.agreement-section {
+  width: 100%;
+  padding: 0 4rpx;
+}
+
+.agreement-row {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+}
+
+.checkbox {
+  width: 36rpx;
+  height: 36rpx;
+  border-radius: 6rpx;
+  border: 2rpx solid rgba(255, 255, 255, 0.8);
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.checkbox.checked {
+  background: #fff;
+  border-color: #fff;
+}
+
+.check-icon {
+  font-size: 24rpx;
+  color: #ff6b35;
+  font-weight: bold;
+  line-height: 1;
+}
+
+.agreement-text {
+  font-size: 24rpx;
+  color: rgba(255, 255, 255, 0.9);
+  line-height: 1.6;
+  flex: 1;
+}
+
+.link {
+  color: #fff;
+  text-decoration: underline;
+}
+
+/* 完善资料样式 */
+.profile-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+.avatar-wrapper {
+  margin-bottom: 50rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.avatar-btn {
+  padding: 0;
+  width: 160rpx;
+  height: 160rpx;
+  min-width: 160rpx; /* 确保不被压缩 */
+  min-height: 160rpx;
+  border-radius: 50%;
+  background: #f5f5f5;
+  margin: 0 auto 16rpx;
+  overflow: hidden;
+  border: 4rpx solid #ff6b35;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+}
+
+.avatar-btn::after {
+  border: none !important;
+}
+
+.avatar-btn .avatar {
+  width: 160rpx;
+  height: 160rpx;
+  border-radius: 50%;
+}
+
+.avatar-tip {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.input-group {
+  width: 100%;
+  margin-bottom: 50rpx;
+}
+
+.nickname-input {
+  width: 100%;
+  height: 88rpx;
+  padding: 0 30rpx;
+  background: #f5f5f5;
+  border-radius: 8rpx;
+  font-size: 28rpx;
+  color: #333;
+  box-sizing: border-box;
+}
+
+.update-profile {
+  margin-top: 20rpx;
+}

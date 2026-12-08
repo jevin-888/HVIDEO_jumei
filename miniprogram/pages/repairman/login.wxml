@@ -1,0 +1,23 @@
+<view class="repairman-login-page">
+  <view class="repairman-login-card">
+    <view class="repairman-login-title">维修师傅{{mode === 'login' ? '登录' : '注册'}}</view>
+    <view wx:if="{{mode === 'register'}}" class="repairman-login-input-box">
+      <text class="repairman-login-input-label">姓名</text>
+      <input class="repairman-login-input" placeholder="请输入姓名" value="{{name}}" data-field="name" bindinput="onInput" />
+    </view>
+    <view class="repairman-login-input-box">
+      <text class="repairman-login-input-label">手机号</text>
+      <input class="repairman-login-input" placeholder="请输入手机号" value="{{phone}}" data-field="phone" bindinput="onInput" maxlength="11" />
+    </view>
+    <view class="repairman-login-input-box">
+      <text class="repairman-login-input-label">密码</text>
+      <input class="repairman-login-input" password placeholder="请输入密码" value="{{password}}" data-field="password" bindinput="onInput" />
+    </view>
+    <view wx:if="{{mode === 'register'}}" class="repairman-login-input-box">
+      <text class="repairman-login-input-label">工种/专长</text>
+      <input class="repairman-login-input" placeholder="请输入工种/专长" value="{{specialty}}" data-field="specialty" bindinput="onInput" />
+    </view>
+    <button class="repairman-login-submit" loading="{{submitting}}" bindtap="submit">{{mode === 'login' ? '登录' : '注册'}}</button>
+    <view class="repairman-login-switch" bindtap="switchMode">{{mode === 'login' ? '没有账号？去注册' : '已有账号？去登录'}}</view>
+  </view>
+</view>

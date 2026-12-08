@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "积分商城",
+  "enablePullDownRefresh": true,
+  "usingComponents": {
+    "custom-tabbar": "/components/custom-tabbar/custom-tabbar"
+  }
+}

@@ -1,0 +1,231 @@
+/* components/custom-tabbar/custom-tabbar.wxss */
+
+.tab-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 120rpx;
+  background: #ffffff;
+  border-top: 1rpx solid #e5e5e5;
+  display: flex;
+  align-items: center;
+  padding-bottom: env(safe-area-inset-bottom);
+  z-index: 999;
+  box-shadow: 0 -2rpx 10rpx rgba(0, 0, 0, 0.05);
+}
+
+.tab-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  height: 100%;
+  padding: 0 0 10rpx 0;
+  gap: 8rpx;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.tab-item:active {
+  opacity: 0.7;
+}
+
+.tab-icon {
+  width: 64rpx;
+  height: 64rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.tab-text {
+  font-size: 24rpx;
+  color: #999999;
+  line-height: 1;
+  transition: color 0.3s ease;
+}
+
+/* 选中状态 */
+.tab-item.active .tab-text {
+  color: #ff6b35;
+  font-weight: 500;
+}
+
+/* 未选中状态 */
+.tab-item:not(.active) .tab-text {
+  color: #999999;
+}
+
+/* 首页图标 - 现代化风格 */
+.icon-home {
+  width: 64rpx;
+  height: 64rpx;
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+.icon-home::before {
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 0;
+  border-left: 32rpx solid transparent;
+  border-right: 32rpx solid transparent;
+  border-bottom: 32rpx solid #999999;
+  top: 10rpx;
+  left: 0;
+  right: 0;
+  transition: border-bottom-color 0.3s ease;
+}
+
+.icon-home::after {
+  content: '';
+  position: absolute;
+  width: 42rpx;
+  height: 32rpx;
+  background: #999999;
+  bottom: 10rpx;
+  left: 11rpx;
+  border-radius: 0 0 6rpx 6rpx;
+  transition: background 0.3s ease;
+}
+
+.tab-item.active .icon-home::before {
+  border-bottom-color: #ff6b35;
+}
+
+.tab-item.active .icon-home::after {
+  background: #ff6b35;
+}
+
+/* 维保服务图标 - 现代化风格 */
+.icon-service {
+  width: 64rpx;
+  height: 64rpx;
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+.icon-service::before {
+  content: '';
+  position: absolute;
+  width: 38rpx;
+  height: 8rpx;
+  background: #999999;
+  border-radius: 4rpx;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  transition: background 0.3s ease;
+}
+
+.icon-service::after {
+  content: '';
+  position: absolute;
+  width: 8rpx;
+  height: 38rpx;
+  background: #999999;
+  border-radius: 4rpx;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  transition: background 0.3s ease;
+}
+
+.tab-item.active .icon-service::before,
+.tab-item.active .icon-service::after {
+  background: #ff6b35;
+}
+
+/* 积分商城图标 - 现代化风格 */
+.icon-points {
+  width: 64rpx;
+  height: 64rpx;
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+.icon-points::before {
+  content: '';
+  position: absolute;
+  width: 38rpx;
+  height: 38rpx;
+  background: #999999;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(45deg);
+  border-radius: 3rpx;
+  transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.icon-points::after {
+  content: '';
+  position: absolute;
+  width: 22rpx;
+  height: 22rpx;
+  background: #999999;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  transition: background 0.3s ease;
+}
+
+.tab-item.active .icon-points::before {
+  background: #ff6b35;
+  transform: translate(-50%, -50%) rotate(45deg) scale(1.1);
+}
+
+.tab-item.active .icon-points::after {
+  background: #ff6b35;
+}
+
+/* 用户图标 - 现代化风格 */
+.icon-user {
+  width: 64rpx;
+  height: 64rpx;
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+.icon-user::before {
+  content: '';
+  position: absolute;
+  width: 22rpx;
+  height: 22rpx;
+  background: #999999;
+  border-radius: 50%;
+  top: 28%;
+  left: 50%;
+  transform: translateX(-50%);
+  transition: background 0.3s ease;
+}
+
+.icon-user::after {
+  content: '';
+  position: absolute;
+  width: 38rpx;
+  height: 26rpx;
+  background: #999999;
+  border-radius: 19rpx 19rpx 0 0;
+  bottom: 26%;
+  left: 50%;
+  transform: translateX(-50%);
+  transition: background 0.3s ease;
+}
+
+.tab-item.active .icon-user::before,
+.tab-item.active .icon-user::after {
+  background: #ff6b35;
+}
+
+/* 选中状态的图标放大效果 */
+.tab-item.active .icon-home,
+.tab-item.active .icon-service,
+.tab-item.active .icon-points,
+.tab-item.active .icon-user {
+  transform: scale(1.1);
+}

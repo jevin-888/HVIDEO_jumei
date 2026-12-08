@@ -1,0 +1,67 @@
+<!-- pages/login/login.wxml -->
+<view class="container">
+  <view class="back-btn" bindtap="goBack">
+    <text class="back-arrow">‹</text>
+  </view>
+  <view class="logo-section">
+    <text class="app-name">居美建材家居广场</text>
+    <text class="app-desc">品质生活 从此开始</text>
+  </view>
+
+  <view class="login-section">
+    <view class="login-btn primary" wx:if="{{!openid}}" bindtap="wxLogin">
+      <text class="btn-text">微信授权登录</text>
+    </view>
+
+    <view class="phone-section" wx:if="{{openid && userInfo && !userInfo.phone}}">
+      <view class="phone-input-box">
+        <text class="input-label">手机号</text>
+        <input class="phone-input" type="number" placeholder="请输入手机号" value="{{phone}}" bindinput="onPhoneInput" maxlength="11"></input>
+      </view>
+
+      <button class="login-btn bind-phone" bindtap="bindPhoneManual" disabled="{{!phone}}">
+        <text class="btn-text">📱 绑定手机号</text>
+      </button>
+    </view>
+
+    <!-- 完善资料模块 -->
+    <view class="profile-section" wx:if="{{openid && userInfo && showProfileUpdate}}">
+      <view class="avatar-wrapper">
+        <button class="avatar-btn" open-type="chooseAvatar" bindchooseavatar="onChooseAvatar">
+          <image class="avatar" src="{{profileAvatarUrl || '/images/default-avatar.png'}}" mode="aspectFill"></image>
+        </button>
+        <text class="avatar-tip">点击上传头像</text>
+      </view>
+
+      <view class="input-group">
+        <text class="input-label">昵称</text>
+        <input class="nickname-input" type="nickname" placeholder="请输入昵称" value="{{profileNickName}}" bindblur="onNicknameBlur" bindinput="onNicknameInput" />
+      </view>
+
+      <button class="login-btn update-profile" bindtap="submitProfile" disabled="{{!profileNickName || !profileAvatarUrl}}">
+        <text class="btn-text">确定</text>
+      </button>
+    </view>
+
+    <view class="success-section" wx:if="{{userInfo && userInfo.phone && !showProfileUpdate}}">
+      <view class="avatar-placeholder icon icon-user icon-xxl icon-secondary"></view>
+      <text class="nick-name">{{userInfo.nickName}}</text>
+      <text class="welcome-text">欢迎回来</text>
+      <button class="login-btn go-home" bindtap="goHome">
+        <text class="btn-text">🏠 进入首页</text>
+      </button>
+    </view>
+  </view>
+
+  <view class="agreement-section" wx:if="{{!userInfo}}">
+    <view class="agreement-row" bindtap="toggleAgree">
+      <view class="checkbox {{agreed ? 'checked' : ''}}">
+        <text class="check-icon" wx:if="{{agreed}}">✓</text>
+      </view>
+      <view class="agreement-text">
+        <text>已阅读并同意</text>
+        <text class="link" catchtap="goToAgreement">《用户协议》</text>
+      </view>
+    </view>
+  </view>
+</view>

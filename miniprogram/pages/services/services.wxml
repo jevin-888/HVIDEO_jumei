@@ -1,0 +1,93 @@
+<!-- pages/services/services.wxml：顶部分类 + 左侧栏 + 右侧3列网格 -->
+<view class="container">
+  <!-- 顶部搜索栏 -->
+  <view class="top-search">
+    <view class="search-box">
+      <text class="search-icon">🔍</text>
+      <input class="search-input" placeholder="洗碗机/热水器/冰箱" bindinput="onSearchInput" />
+      <view class="scan-icon">📷</view>
+    </view>
+  </view>
+
+  <!-- 顶部一级分类 -->
+  <scroll-view class="top-modules" scroll-x enhanced show-scrollbar="{{false}}">
+    <view class="top-modules-inner">
+      <view
+        class="module-item {{currentMainTab == item.id ? 'active' : ''}}"
+        wx:for="{{mainTabs}}"
+        wx:key="id"
+        bindtap="switchMainTab"
+        data-id="{{item.id}}"
+      >
+        <view
+          class="module-capsule"
+          style="background: {{currentMainTab == item.id ? item.color : '#f5f5f5'}}; color: {{currentMainTab == item.id ? '#fff' : '#666'}}"
+        >
+          <image
+            wx:if="{{item.iconUrl}}"
+            class="module-icon-img"
+            src="{{item.iconUrl}}"
+            mode="aspectFit"
+            binderror="onIconError"
+            data-index="{{index}}"
+          />
+          <text wx:else class="module-icon">{{item.icon}}</text>
+          <text class="module-name">{{item.name}}</text>
+        </view>
+      </view>
+    </view>
+  </scroll-view>
+
+  <!-- 下方左右分栏 -->
+  <view class="split-layout">
+    <scroll-view class="left-sidebar" scroll-y enhanced show-scrollbar="{{false}}">
+      <view
+        class="sidebar-item {{currentSubTab === index ? 'active' : ''}}"
+        wx:for="{{categoryList}}"
+        wx:key="id"
+        bindtap="switchSubTab"
+        data-index="{{index}}"
+      >
+        <view class="sidebar-indicator" wx:if="{{currentSubTab === index}}"></view>
+        <text>{{item.name}}</text>
+      </view>
+      <view style="height: 100rpx;"></view>
+    </scroll-view>
+
+    <scroll-view class="right-content" scroll-y enhanced show-scrollbar="{{false}}">
+      <block wx:if="{{categoryList.length > 0 && currentSubTab < categoryList.length}}">
+        <view class="content-header">
+          <text class="content-title">| {{categoryList[currentSubTab].name}}</text>
+        </view>
+        <view class="content-grid">
+          <view
+            class="grid-item"
+            wx:for="{{categoryList[currentSubTab].items}}"
+            wx:key="id"
+            bindtap="goToDetail"
+            data-item="{{item}}"
+          >
+            <view class="grid-image-wrap">
+              <image
+                wx:if="{{item.iconUrl}}"
+                class="grid-img"
+                src="{{item.iconUrl}}"
+                mode="aspectFit"
+              />
+              <text wx:else class="grid-emoji">{{item.emoji}}</text>
+            </view>
+            <text class="grid-name">{{item.name}}</text>
+          </view>
+        </view>
+      </block>
+      <view class="content-empty" wx:if="{{!loading && categoryList.length === 0}}">
+        <text class="empty-text">加载失败或暂无数据，请重试</text>
+      </view>
+      <view style="height: 100rpx;"></view>
+    </scroll-view>
+  </view>
+
+  <view class="loading-wrap" wx:if="{{loading}}">
+    <text class="loading-text">加载中...</text>
+  </view>
+</view>

@@ -1,0 +1,28 @@
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Dependencies and build output
+node_modules/
+dist/
+unpackage/
+
+# Logs and temporary files
+*.log
+*.tmp
+*.bak
+*.old
+*.prev
+.DS_Store
+
+# Local IDE/tool state
+.codebuddy/
+.qoder/
+.trae/
+
+# Deployment password config
+deploy-config.txt
+
+# Local SSH credentials
+sshkey/

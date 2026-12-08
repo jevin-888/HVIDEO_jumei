@@ -1,0 +1,191 @@
+<!-- pages/index/index.wxml -->
+<view class="container">
+  <!-- 轮播图 + 悬浮信息栏 -->
+  <view class="banner-section">
+    <swiper 
+      class="banner-swiper" 
+      indicator-dots 
+      autoplay 
+      circular 
+      interval="3000"
+      indicator-color="rgba(255, 255, 255, 0.5)"
+      indicator-active-color="#fff"
+    >
+      <swiper-item wx:for="{{banners}}" wx:key="id" wx:for-index="bannerIndex" bindtap="onBannerTap" data-item="{{item}}">
+        <image 
+          class="banner-image" 
+          src="{{item.image}}" 
+          mode="aspectFill" 
+          data-item="{{item}}"
+          data-type="banner"
+          data-index="{{bannerIndex}}"
+          binderror="onImageError"
+        ></image>
+      </swiper-item>
+    </swiper>
+    
+    <!-- 营业时间信息栏 - 悬浮在轮播图底部 -->
+    <view class="business-info-bar">
+      <!-- 左边：时间 -->
+      <view class="info-item-inline">
+        <view class="info-icon-modern time-icon">
+          <text class="icon-dot"></text>
+          <text class="icon-hand"></text>
+        </view>
+        <text class="info-value-inline">{{mallInfo.businessHours || '9:00-21:00'}}</text>
+      </view>
+      <!-- 右边：地址和电话合并背景 -->
+      <view class="info-right-group">
+        <view class="info-item-nobg" bindtap="openLocation">
+          <view class="info-icon-modern location-icon">
+            <text class="icon-pin"></text>
+          </view>
+          <text class="info-label-inline">地址</text>
+        </view>
+        <view class="info-divider"></view>
+        <view class="info-item-nobg" bindtap="makePhoneCall">
+          <view class="info-icon-modern phone-icon">
+            <text class="icon-receiver"></text>
+          </view>
+          <text class="info-label-inline">电话</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+
+
+
+  <!-- 维修保养：列式布局，第一行分类，第二三行项目，每列渐变色 -->
+  <view class="maintenance-section">
+    <view class="section-header">
+      <text class="section-title">维修保养</text>
+      <view class="section-more" bindtap="goToServices" hover-class="section-more-hover">
+        <text>全部服务</text>
+        <text class="arrow">›</text>
+      </view>
+    </view>
+    <view class="section-content" wx:if="{{!serviceLoading && servicePages.length > 0}}" catchtouchmove="onServiceTouchMove">
+    <swiper class="service-swiper" current="{{serviceScrollCurrent}}" bindchange="onServiceSwiperChange" indicator-dots="{{false}}" duration="300">
+      <swiper-item wx:for="{{servicePages}}" wx:key="index" wx:for-item="page" wx:for-index="pageIndex">
+        <view class="service-columns-row">
+          <view
+            class="service-column {{col.gradientClass}}"
+            wx:for="{{page}}"
+            wx:for-item="col"
+            wx:key="id"
+          >
+            <view class="column-cat" bindtap="goToServiceCategory" data-item="{{col.category}}" wx:if="{{pageIndex === 0}}">
+              <image wx:if="{{col.category.iconUrl}}" class="cell-icon-img" src="{{col.category.iconUrl}}" mode="aspectFit" />
+              <text wx:else class="cell-emoji">{{col.category.emoji}}</text>
+              <text class="cell-name">{{col.category.name}}</text>
+            </view>
+            <block wx:if="{{pageIndex === 0}}">
+              <view class="column-item" bindtap="goToServiceCategory" data-item="{{col.items[0]}}" wx:if="{{col.items[0]}}">
+                <image wx:if="{{col.items[0].iconUrl}}" class="cell-icon-img cell-icon-sm" src="{{col.items[0].iconUrl}}" mode="aspectFit" />
+                <text wx:else class="cell-emoji cell-emoji-sm">{{col.items[0].emoji}}</text>
+                <text class="cell-name cell-name-sm">{{col.items[0].name}}</text>
+              </view>
+              <view class="column-item column-item-placeholder" wx:else></view>
+              <view class="column-item" bindtap="goToServiceCategory" data-item="{{col.items[1]}}" wx:if="{{col.items[1]}}">
+                <image wx:if="{{col.items[1].iconUrl}}" class="cell-icon-img cell-icon-sm" src="{{col.items[1].iconUrl}}" mode="aspectFit" />
+                <text wx:else class="cell-emoji cell-emoji-sm">{{col.items[1].emoji}}</text>
+                <text class="cell-name cell-name-sm">{{col.items[1].name}}</text>
+              </view>
+              <view class="column-item column-item-placeholder" wx:else></view>
+            </block>
+            <block wx:else>
+              <view class="column-item" bindtap="goToServiceCategory" data-item="{{col.items[0]}}" wx:if="{{col.items[0]}}">
+                <image wx:if="{{col.items[0].iconUrl}}" class="cell-icon-img cell-icon-sm" src="{{col.items[0].iconUrl}}" mode="aspectFit" />
+                <text wx:else class="cell-emoji cell-emoji-sm">{{col.items[0].emoji}}</text>
+                <text class="cell-name cell-name-sm">{{col.items[0].name}}</text>
+              </view>
+              <view class="column-item column-item-placeholder" wx:else></view>
+              <view class="column-item" bindtap="goToServiceCategory" data-item="{{col.items[1]}}" wx:if="{{col.items[1]}}">
+                <image wx:if="{{col.items[1].iconUrl}}" class="cell-icon-img cell-icon-sm" src="{{col.items[1].iconUrl}}" mode="aspectFit" />
+                <text wx:else class="cell-emoji cell-emoji-sm">{{col.items[1].emoji}}</text>
+                <text class="cell-name cell-name-sm">{{col.items[1].name}}</text>
+              </view>
+              <view class="column-item column-item-placeholder" wx:else></view>
+              <view class="column-item" bindtap="goToServiceCategory" data-item="{{col.items[2]}}" wx:if="{{col.items[2]}}">
+                <image wx:if="{{col.items[2].iconUrl}}" class="cell-icon-img cell-icon-sm" src="{{col.items[2].iconUrl}}" mode="aspectFit" />
+                <text wx:else class="cell-emoji cell-emoji-sm">{{col.items[2].emoji}}</text>
+                <text class="cell-name cell-name-sm">{{col.items[2].name}}</text>
+              </view>
+              <view class="column-item column-item-placeholder" wx:else></view>
+            </block>
+          </view>
+        </view>
+      </swiper-item>
+    </swiper>
+    <view class="service-page-dots" wx:if="{{servicePages.length > 1}}">
+      <view class="service-page-dot {{serviceScrollCurrent === index ? 'active' : ''}}" wx:for="{{servicePages}}" wx:key="index" wx:for-index="index"></view>
+    </view>
+    </view>
+    <view class="service-empty" wx:if="{{!serviceLoading && servicePages.length === 0}}">
+      <text>暂无数据，点击全部服务查看</text>
+    </view>
+  </view>
+
+  <!-- 特惠活动 & 特价商品 同一行 -->
+  <view class="bottom-row">
+    <!-- 特惠活动 - 轮播图 占2/3 -->
+    <view class="activity-section-inline">
+      <view class="section-header-small">
+        <text class="section-title-small">特惠活动</text>
+        <view class="section-more-small" bindtap="goToActivities">
+          <text>更多›</text>
+        </view>
+      </view>
+      <swiper 
+        class="activity-swiper" 
+        indicator-dots 
+        autoplay 
+        circular 
+        interval="4000"
+        indicator-color="rgba(0,0,0,0.2)"
+        indicator-active-color="#ff6b35"
+      >
+        <swiper-item 
+          wx:for="{{activities}}" 
+          wx:key="_id" 
+          wx:for-index="activityIndex"
+          bindtap="goToActivityDetail" 
+          data-item="{{item}}"
+        >
+          <view class="activity-swiper-item-inner">
+            <image 
+              class="activity-swiper-image" 
+              src="{{item.image}}" 
+              mode="aspectFill"
+              data-type="activity"
+              data-index="{{activityIndex}}"
+              binderror="onImageError"
+            ></image>
+            <view class="activity-swiper-title">
+              <text>{{item.title}}</text>
+            </view>
+          </view>
+        </swiper-item>
+      </swiper>
+      <view class="activity-empty" wx:if="{{activities.length === 0}}">
+        <text>暂无活动</text>
+      </view>
+    </view>
+
+    <!-- 特价商品入口 - 占1/3 -->
+    <view class="special-section-inline" bindtap="goToSpecialProducts">
+      <view class="special-icon-wrap">
+        <text class="special-icon">🏷️</text>
+      </view>
+      <text class="special-title">特价商品</text>
+      <text class="special-desc">超值优惠</text>
+      <view class="special-btn">
+        <text>立即查看</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 自定义底部导航 -->
+  <custom-tabbar></custom-tabbar>
+</view>
